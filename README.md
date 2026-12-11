@@ -6,9 +6,9 @@ An unofficial practice site for the PMI CAPM exam. It runs entirely in the brows
 
 - **Topic quiz:** pick any of 25 topics across the four CAPM domains, type how many questions you want, and choose the mix (definitions and scenarios, definitions only, or scenarios only). Feedback after each question or at the end, with an optional exam-pace timer (72 seconds per question).
 - **Varied question shapes:** definition questions are generated from the glossary as term to definition, definition to term, fill-in-the-entry, true or false, and matching, so the answer can't be recognized by its length or look.
-- **Scenarios:** 181 handwritten questions: situations, multiple response, ordering, 33 calculations with a typed number answer (earned value, critical path, PERT, EMV, reserves, NPV, ROI, payback, velocity, Little's Law), and 14 questions that read values from a chart or a table. Every one has an explanation.
+- **Scenarios:** 401 handwritten questions: situations, definitions and concepts, multiple response, ordering, 33 calculations with a typed number answer (earned value, critical path, PERT, EMV, reserves, NPV, ROI, payback, velocity, Little's Law), and 14 questions that read values from a chart or a table. Every one has an explanation.
 - **Mock exam:** all domains, weighted like the real exam (36 / 17 / 20 / 27 %), with a set number of questions, a timer, flags and a question navigator.
-- **Glossary:** 322 terms with search and a topic filter, and a one-click quiz per topic.
+- **Glossary:** 335 terms with search and a topic filter, and a one-click quiz per topic.
 - **Progress:** accuracy by domain and topic, terms to work on, and recent quizzes. Missed items come back more often. Progress is stored in the browser's local storage, so it stays on that device and browser only. Use **Save progress to a file** and **Load progress from a file** on the Progress page to keep a backup or move it to another device.
 
 ## Files
@@ -19,6 +19,7 @@ An unofficial practice site for the PMI CAPM exam. It runs entirely in the brows
 | `glossary.js` | The glossary: `[topic, term, definition]` |
 | `questions.js` | The first 84 scenario questions. The correct option(s) come first; the page shuffles them |
 | `questions-more.js` | Calculations, chart and table questions, and more Business Analysis and Agile questions, added to the same list |
+| `questions-extra.js` | About 220 more definition and concept questions across all four domains, added to the same list |
 
 ## Put it on GitHub Pages
 
