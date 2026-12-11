@@ -34,7 +34,7 @@ e:["Correct. Early on, changes are cheap and influence is greatest.","The cost o
 k:"Influence starts high and falls; the cost of change starts low and rises."},
 
 // Process groups
-{c:"pg",y:"o",q:"Put the five process groups in their logical order.",
+{c:"pg",y:"o",q:"Put the five process groups (focus areas in PMBOK 8) in their logical order.",
 o:["Initiating","Planning","Executing","Monitoring and Controlling","Closing"],
 k:"Initiating, Planning, Executing, Monitoring and Controlling, Closing. In practice Monitoring and Controlling runs alongside all the others."},
 

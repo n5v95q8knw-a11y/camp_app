@@ -28,7 +28,7 @@ window.GLOSS = [
 ["pg","Executing","The group of processes performed to complete the work defined in the project management plan."],
 ["pg","Monitoring and Controlling","The group of processes that tracks, reviews, and regulates performance, and identifies and starts needed changes."],
 ["pg","Closing","The group of processes performed to formally complete a project, phase, or contract."],
-["pg","Knowledge area","An area of project management defined by its knowledge requirements, such as scope, schedule, cost, or risk."],
+["pg","Knowledge area","An area of project management defined by its knowledge requirements, such as scope, schedule, cost, or risk. PMBOK 6 grouped its processes into ten knowledge areas; PMBOK 8 groups them by performance domain, but the knowledge areas are still a useful way to learn the processes."],
 ["pg","Focus areas","The PMBOK Guide 8th edition name for the five groupings of project activity, from initiating to closing."],
 
 // PMBOK 8 principles & performance domains
@@ -38,7 +38,7 @@ window.GLOSS = [
 ["prin","Principle: Be an accountable leader","Lead with integrity and ethics, take ownership of results, and support the people doing the work."],
 ["prin","Principle: Integrate sustainability","Consider the environmental, social, and economic effects of the project throughout its life."],
 ["prin","Principle: Build an empowered culture","Foster psychological safety, trust, and autonomy so the people closest to the work can make decisions."],
-["prin","Performance domain","A group of related activities that are critical to delivering project outcomes; PMBOK 8 lists seven of them."],
+["prin","Performance domain","A group of related activities that are critical to delivering project outcomes. PMBOK 8 lists seven: Governance, Scope, Schedule, Finance, Stakeholders, Resources and Risk."],
 ["prin","Models, methods, and artifacts","PMBOK's grouping of the toolkit into ways of thinking, ways of doing, and the documents or outputs produced."],
 
 // Organizations, PMO & environment

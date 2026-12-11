@@ -6,17 +6,17 @@ An unofficial practice site for the PMI CAPM and PMP exams. Pick **CAPM** or **P
 
 - **Topic quiz:** pick any of 25 topics across the four CAPM domains, type how many questions you want, and choose the mix (definitions and scenarios, definitions only, or scenarios only). Feedback after each question or at the end, with an optional exam-pace timer (72 seconds per question).
 - **Varied question shapes:** definition questions are generated from the glossary as term to definition, definition to term, fill-in-the-entry, true or false, and matching, so the answer can't be recognized by its length or look.
-- **Scenarios:** 401 handwritten questions: situations, definitions and concepts, multiple response, ordering, 33 calculations with a typed number answer (earned value, critical path, PERT, EMV, reserves, NPV, ROI, payback, velocity, Little's Law), and 14 questions that read values from a chart or a table. Every one has an explanation.
+- **Scenarios:** 410 handwritten questions: situations, definitions and concepts, multiple response, ordering, 33 calculations with a typed number answer (earned value, critical path, PERT, EMV, reserves, NPV, ROI, payback, velocity, Little's Law), and 14 questions that read values from a chart or a table. Every one has an explanation.
 - **Mock exam:** all domains, weighted like the real exam (36 / 17 / 20 / 27 %), with a set number of questions, a timer, flags and a question navigator.
-- **Glossary:** 335 terms with search and a topic filter, and a one-click quiz per topic.
+- **Glossary:** 343 terms with search and a topic filter, and a one-click quiz per topic.
 - **Formulas:** 51 formulas with all their common forms (102 in total): earned value and every EAC, ETC and TCPI variant, PERT and sigma, float and the forward and backward pass, EMV and decision trees, NPV, IRR, ROI, BCR, payback, velocity, Little's Law and more. Each one lists its symbols, how to read the result and a worked example. Pick **Formulas only** in the Glossary, or take a formula quiz. Formula questions also appear in mixed quizzes and the mock exam.
 - **Progress:** accuracy by domain and topic, terms to work on, and recent quizzes. Missed items come back more often. Progress is stored in the browser's local storage, so it stays on that device and browser only. Use **Save progress to a file** and **Load progress from a file** on the Progress page to keep a backup or move it to another device.
 
 ## PMP section
 
 - **Outline:** follows the PMP exam content outline in use since July 2026: People 33 %, Process 41 %, Business Environment 26 %, 21 practice topics built from its 26 tasks.
-- **Questions:** 292 handwritten questions (People 89, Process 119, Business Environment 84), mostly situational ("what should the project manager do"), plus definitions and concepts, multiple response, ordering, a few typed calculations, and 14 questions that read earned value, burndown, burnup, flow, control or resource charts and tables. 19 of them belong to 4 case studies (fibre network, hospital app, plant upgrade, finance merger).
-- **Glossary:** the 335 CAPM terms regrouped by PMP topic, plus 143 PMP-only terms (478 in total), and the same 51 formulas.
+- **Questions:** 307 handwritten questions (People 90, Process 130, Business Environment 87), mostly situational ("what should the project manager do"), plus definitions and concepts, multiple response, ordering, 14 typed calculations (EVM, TCPI, VAC, PERT, EMV, PTA, cost of quality and more), and 21 questions that read earned value, risk, velocity, burndown, burnup, flow, control, resource or benefits charts and tables. 19 of them belong to 4 case studies (fibre network, hospital app, plant upgrade, finance merger).
+- **Glossary:** the 343 CAPM terms regrouped by PMP topic, plus 143 PMP-only terms (486 in total), and the same 51 formulas.
 - **Mock exam:** 180 questions in 240 minutes (80 seconds each), weighted 33 / 41 / 26 %, case-study sets first, like the real exam.
 - **Progress:** kept separately from CAPM. One backup file now holds both; older CAPM-only backup files still load and leave PMP progress as it is.
 - The address `?exam=pmp` opens the PMP section directly.
@@ -34,6 +34,7 @@ An unofficial practice site for the PMI CAPM and PMP exams. Pick **CAPM** or **P
 | `glossary-pmp.js` | PMP-only glossary terms: `[PMP topic, term, definition]` |
 | `pmp-people.js`, `pmp-process.js`, `pmp-business.js` | PMP questions by domain (same format as the CAPM questions, PMP topic ids such as `x_gov`) |
 | `pmp-cases.js` | PMP case studies (`PCASES`) and their questions, which carry `cs:"c1"` and so on |
+| `pmbok8.js` | PMBOK Guide 8th edition additions: terms for the seven performance domains and AI, CAPM questions on the domains, and PMP questions on governance, AI use and reading charts, tables and numbers |
 
 ## Put it on GitHub Pages
 
