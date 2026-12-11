@@ -6,9 +6,9 @@ An unofficial practice site for the PMI CAPM exam. It runs entirely in the brows
 
 - **Topic quiz:** pick any of 25 topics across the four CAPM domains, type how many questions you want, and choose the mix (definitions and scenarios, definitions only, or scenarios only). Feedback after each question or at the end, with an optional exam-pace timer (72 seconds per question).
 - **Varied question shapes:** definition questions are generated from the glossary as term to definition, definition to term, fill-in-the-entry, true or false, and matching, so the answer can't be recognized by its length or look.
-- **Scenarios:** 84 handwritten situation, calculation, multiple-response and ordering questions, with an explanation for every option.
+- **Scenarios:** 181 handwritten questions: situations, multiple response, ordering, 33 calculations with a typed number answer (earned value, critical path, PERT, EMV, reserves, NPV, ROI, payback, velocity, Little's Law), and 14 questions that read values from a chart or a table. Every one has an explanation.
 - **Mock exam:** all domains, weighted like the real exam (36 / 17 / 20 / 27 %), with a set number of questions, a timer, flags and a question navigator.
-- **Glossary:** 284 terms with search and a topic filter, and a one-click quiz per topic.
+- **Glossary:** 322 terms with search and a topic filter, and a one-click quiz per topic.
 - **Progress:** accuracy by domain and topic, terms to work on, and recent quizzes. Missed items come back more often. Progress is stored in the browser's local storage, so it stays on that device and browser only. Use **Save progress to a file** and **Load progress from a file** on the Progress page to keep a backup or move it to another device.
 
 ## Files
@@ -17,11 +17,12 @@ An unofficial practice site for the PMI CAPM exam. It runs entirely in the brows
 |---|---|
 | `index.html` | The whole app: layout, styles and logic |
 | `glossary.js` | The glossary: `[topic, term, definition]` |
-| `questions.js` | The scenario questions. The correct option(s) come first; the page shuffles them |
+| `questions.js` | The first 84 scenario questions. The correct option(s) come first; the page shuffles them |
+| `questions-more.js` | Calculations, chart and table questions, and more Business Analysis and Agile questions, added to the same list |
 
 ## Put it on GitHub Pages
 
-1. Create a repository (or use an existing one) and add these three files at the root, or in a `docs/` folder.
+1. Create a repository (or use an existing one) and add these files at the root, or in a `docs/` folder.
 2. In the repository, open **Settings > Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**, pick the branch (for example `main`) and the folder (`/ (root)` or `/docs`), then **Save**.
 4. After a minute the site is live at `https://<your-user>.github.io/<repository>/`.
@@ -40,6 +41,10 @@ Each scenario question in `questions.js` looks like this:
 - `c` is the topic id (see `TOPIC` in `index.html`).
 - For multiple response add `y:"m", n:2` and list the correct options first.
 - For ordering add `y:"o"` and list the steps in the correct order (no `e` needed).
+- For a typed number answer add `y:"n"` with `a` (the answer, or a list of accepted answers), `tol` (allowed gap), optional `pre` (like `"$"`) and `u` (unit), and `x` (the worked solution) instead of `o` and `e`.
+- To show a table under the question add `tb:[["Header 1","Header 2"],["row","row"]]`.
+- To show a chart add `fig:{t:"line" or "bar", x:[labels], s:[{n:"Series", v:[values], d:1 for dashed, lab:1 to print values}], yl:"axis label", step:10}`.
+- Add new questions at the end of a file, so the progress already saved for older questions still matches.
 - Keep the options about the same length, so the correct one doesn't stand out.
 
 ## Disclaimer
