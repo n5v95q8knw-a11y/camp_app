@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAPM Trainer</title>
+<meta name="claude:search" content="CAPM exam practice trainer with topic quizzes on definitions and concepts, glossary, timed mock exam and progress tracking">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#0b0b0b;--muted:#555;--acc:#00a86b;--acc-ink:#fff;--acc-soft:#e3f7ee;--pink:#ffd6e0;--pink-ink:#7a1630;--card:#fff;--line:#0b0b0b;--soft:#f3f3f1}
+@media (prefers-color-scheme:dark){:root{--bg:#04140d;--ink:#e8fff3;--muted:#9cc2b0;--acc:#21d28d;--acc-ink:#04140d;--acc-soft:#0d3323;--pink:#4a1f2c;--pink-ink:#ffd6e0;--card:#071d14;--line:#e8fff3;--soft:#0b2419}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit;color:inherit}
+header{border-bottom:3px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.top{max-width:920px;margin:0 auto;padding:14px 18px 0;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:26px;letter-spacing:-.02em}
+.tag{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:var(--pink);color:var(--pink-ink);padding:3px 8px;border:2px solid var(--line)}
+nav{max-width:920px;margin:0 auto;padding:10px 18px 0;display:flex;gap:4px;overflow-x:auto}
+nav button{background:none;border:0;border-bottom:4px solid transparent;padding:8px 12px 8px;font-weight:600;cursor:pointer;white-space:nowrap}
+nav button[aria-current="page"]{border-bottom-color:var(--acc);font-weight:800}
+main{max-width:920px;margin:0 auto;padding:22px 18px 80px}
+h1,h2,h3{font-weight:800;letter-spacing:-.01em;line-height:1.2}
+h2{font-size:24px;margin:0 0 14px}
+h3{font-size:18px;margin:22px 0 8px}
+.card{border:2px solid var(--line);background:var(--card);padding:18px;margin-bottom:18px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:2px solid var(--line);background:var(--card);padding:9px 16px;font-weight:800;cursor:pointer}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.btn.primary:hover{filter:brightness(1.05)}
+.btn.danger{background:var(--pink);color:var(--pink-ink)}
+.btn.ghost{border-color:transparent;background:none;text-decoration:underline;padding:6px 8px}
+.btn:disabled{opacity:.45;cursor:default}
+fieldset{border:2px solid var(--line);margin:0 0 12px;padding:10px 14px 14px}
+legend{font-weight:800;padding:0 6px}
+legend .w{font-weight:400;color:var(--muted);font-size:14px;margin-left:6px}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 16px;margin-top:6px}
+.topics label{display:flex;gap:8px;align-items:flex-start;padding:4px 0;cursor:pointer}
+.topics small{display:block;color:var(--muted);font-size:12px}
+input[type=checkbox],input[type=radio]{accent-color:var(--acc);width:18px;height:18px;margin-top:3px;flex:none}
+.opts-inline{display:flex;gap:6px 18px;flex-wrap:wrap}
+.opts-inline label{display:flex;gap:6px;align-items:flex-start;cursor:pointer}
+.field{margin:14px 0}
+.field>b{display:block;margin-bottom:6px}
+input[type=number],input[type=search],select{border:2px solid var(--line);background:var(--card);padding:7px 10px}
+input[type=number]{width:96px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.chip{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--line);padding:2px 8px}
+.chip.acc{background:var(--acc-soft)}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;margin-left:auto}
+.timer.low{color:var(--pink-ink);background:var(--pink);padding:0 6px}
+.prog{height:8px;border:2px solid var(--line);margin-bottom:18px}
+.prog i{display:block;height:100%;background:var(--acc)}
+.kind{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.stem{font-size:19px;margin-bottom:16px}
+.stem q{display:block;quotes:none;border-left:6px solid var(--acc);background:var(--soft);padding:12px 14px;margin-top:10px;font-size:18px}
+.stem .blank{display:inline-block;min-width:110px;border-bottom:3px solid var(--ink)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:2px solid var(--line);background:var(--card);padding:11px 12px;cursor:pointer}
+.opt:hover{background:var(--soft)}
+.opt .let{font-weight:800;min-width:22px}
+.opt.sel{outline:3px solid var(--acc);outline-offset:-5px}
+.opt.ok{background:var(--acc-soft);border-color:var(--acc)}
+.opt.bad{background:var(--pink);color:var(--pink-ink)}
+.opt.done{cursor:default}
+.opt .why{display:block;font-size:14px;margin-top:4px;color:inherit;opacity:.9}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tf .opt{justify-content:center;font-size:20px;font-weight:800;padding:18px}
+.ord{display:grid;gap:6px}
+.ord .it{display:flex;align-items:center;gap:8px;border:2px solid var(--line);padding:8px 10px;background:var(--card)}
+.ord .it span{flex:1}
+.ord .it.ok{background:var(--acc-soft);border-color:var(--acc)}
+.ord .it.bad{background:var(--pink);color:var(--pink-ink)}
+.mv{border:2px solid var(--line);background:var(--card);width:34px;height:30px;cursor:pointer;font-weight:800}
+.mv:disabled{opacity:.3;cursor:default}
+.mrow{display:grid;grid-template-columns:1fr 230px;gap:10px;align-items:center;border:2px solid var(--line);padding:10px;margin-bottom:8px}
+.mrow.ok{background:var(--acc-soft);border-color:var(--acc)}
+.mrow.bad{background:var(--pink);color:var(--pink-ink)}
+.mrow select{width:100%}
+@media (max-width:620px){.mrow{grid-template-columns:1fr}.tf{grid-template-columns:1fr}}
+.fb{border:2px solid var(--line);padding:12px 14px;margin-top:14px}
+.fb.ok{border-color:var(--acc);background:var(--acc-soft)}
+.fb.bad{background:var(--pink);color:var(--pink-ink)}
+.fb .key{margin-top:8px;font-weight:600}
+.nav{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;align-items:center}
+.grid{display:flex;flex-wrap:wrap;gap:4px;margin-top:16px}
+.grid button{width:36px;height:32px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-size:13px;font-weight:600}
+.grid button.ans{background:var(--soft)}
+.grid button.cur{outline:3px solid var(--acc);outline-offset:1px}
+.grid button.flag{background:var(--pink);color:var(--pink-ink)}
+.grid button.ok{background:var(--acc-soft)}
+.grid button.bad{background:var(--pink);color:var(--pink-ink)}
+.confirm{border:2px solid var(--line);background:var(--pink);color:var(--pink-ink);padding:12px 14px;margin:12px 0}
+.confirm .row{margin-top:8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.tile{border:2px solid var(--line);padding:12px}
+.tile b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.tile span{font-size:13px;color:var(--muted)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--muted);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.meter{height:10px;border:2px solid var(--line);min-width:90px}
+.meter i{display:block;height:100%;background:var(--acc)}
+.big{font-size:54px;font-weight:800;line-height:1}
+details{border:2px solid var(--line);margin-bottom:8px;background:var(--card)}
+details summary{cursor:pointer;padding:10px 12px;font-weight:600;display:flex;gap:10px}
+details summary::-webkit-details-marker{display:none}
+details .body{padding:0 12px 12px}
+.st{font-weight:800;min-width:20px}
+.st.ok{color:var(--acc)}
+.st.bad{color:#d0345d}
+.gl{border-bottom:1px solid var(--muted);padding:10px 0}
+.gl b{font-weight:800}
+.gl .m{font-size:12px;color:var(--muted)}
+.note{background:var(--soft);border-left:6px solid var(--acc);padding:10px 14px;margin:12px 0}
+kbd{border:1px solid var(--muted);padding:0 5px;font-size:13px}
+footer{max-width:920px;margin:0 auto;padding:0 18px 30px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><span class="brand">CAPM Trainer</span><span class="tag">Unofficial practice</span></div>
+  <nav id="nav">
+    <button data-act="tab" data-v="quiz">Topic quiz</button>
+    <button data-act="tab" data-v="mock">Mock exam</button>
+    <button data-act="tab" data-v="gloss">Glossary</button>
+    <button data-act="tab" data-v="prog">Progress</button>
+    <button data-act="tab" data-v="about">About</button>
+  </nav>
+</header>
+<main id="app"></main>
+<footer>Unofficial study aid, not affiliated with or endorsed by PMI. CAPM, PMP and PMBOK are marks of the Project Management Institute. All questions and definitions are original and written for practice. Progress is saved in this browser only.</footer>
+
+<script src="glossary.js"></script>
+<script src="questions.js"></script>
+<script>
+"use strict";
+/* ---------- data ---------- */
+const DOMAINS=[
+ {id:"f",name:"Fundamentals and core concepts",w:36,topics:["proj","life","pg","prin","org","stk","docs","comm","risk","qual","lead","est"]},
+ {id:"p",name:"Predictive, plan-based methods",w:17,topics:["scope","sched","cost","chg"]},
+ {id:"a",name:"Agile frameworks and methods",w:20,topics:["agval","scrum","kan","aplan"]},
+ {id:"b",name:"Business analysis frameworks",w:27,topics:["ba","elic","req","prio","acc"]}
+];
+const TOPIC={proj:"Projects, programs & operations",life:"Life cycles & development approaches",pg:"Process groups & knowledge areas",prin:"PMBOK 8 principles & domains",org:"Organizations, PMO & environment",stk:"Stakeholders & roles",docs:"Charter, plans & baselines",comm:"Communication",risk:"Risk",qual:"Quality & problem-solving tools",lead:"Leadership, teams & models",est:"Estimating & decision methods",scope:"Scope & WBS",sched:"Schedule",cost:"Cost & earned value",chg:"Change control & procurement",agval:"Agile mindset & values",scrum:"Scrum",kan:"Kanban & Lean",aplan:"Adaptive planning & metrics",ba:"Business analysis & business case",elic:"Elicitation techniques",req:"Requirements & traceability",prio:"Prioritization & roadmaps",acc:"Validation & acceptance"};
+const T2D={};DOMAINS.forEach(d=>d.topics.forEach(t=>T2D[t]=d.id));
+const ALLT=DOMAINS.flatMap(d=>d.topics);
+const TERMS=(window.GLOSS||[]).map((g,i)=>({id:"t"+i,c:g[0],term:g[1],def:g[2]}));
+const TBYID={};TERMS.forEach(t=>TBYID[t.id]=t);
+const BANK=(window.QBANK||[]).map((q,i)=>Object.assign({},q,{id:"q"+i}));
+const SEC_PER_Q=72;
+
+/* ---------- storage ---------- */
+const KEY="capm-trainer.v1";
+function fresh(){return {terms:{},items:{},topics:{},hist:[],setup:null}}
+let S=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.terms?Object.assign(fresh(),s):fresh()}catch(e){return fresh()}})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function bump(map,id,ok){const r=map[id]||(map[id]={r:0,w:0,last:0});ok?r.r++:r.w++;r.last=ok?1:0}
+
+/* ---------- helpers ---------- */
+const app=document.getElementById("app");
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=a=>a[Math.random()*a.length|0];
+const LET="ABCDEFGH";
+const pct=(a,b)=>b?Math.round(100*a/b):0;
+const fmtT=s=>{s=Math.max(0,Math.round(s));const h=s/3600|0,m=(s%3600)/60|0,x=s%60;return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0")};
+const plural=(n,w)=>n+" "+w+(n===1?"":"s");
+
+/* ---------- question generation ---------- */
+function weak(r){if(!r)return 1.5;return (r.w-r.r)*0.8+(r.last===0?1.5:0)-Math.min(r.r,5)*0.1}
+function byWeak(list,map){return list.map(x=>({x,s:weak(map[x.id])+Math.random()*1.2})).sort((a,b)=>b.s-a.s).map(o=>o.x)}
+function near(t,cands,key,k){const L=t[key].length;const s=cands.slice().sort((a,b)=>Math.abs(a[key].length-L)-Math.abs(b[key].length-L));return shuf(s.slice(0,Math.max(k+3,6))).slice(0,k)}
+function distractors(t,key,k){k=k||3;let out=near(t,TERMS.filter(x=>x.c===t.c&&x.id!==t.id),key,k);
+  if(out.length<k)out=out.concat(near(t,TERMS.filter(x=>T2D[x.c]===T2D[t.c]&&x.c!==t.c),key,k-out.length));return out}
+
+const DEF_STEMS=[t=>`What does <b>${t}</b> mean?`,t=>`Which description best fits <b>${t}</b>?`,t=>`<b>${t}</b> is best described as:`,t=>`A teammate mentions <b>${t}</b>. What are they talking about?`,t=>`Pick the correct definition of <b>${t}</b>.`];
+const TERM_STEMS=[d=>`Which term matches this description?<q>${d}</q>`,d=>`What is this called?<q>${d}</q>`,d=>`Complete the glossary entry.<q><span class="blank">&nbsp;</span>: ${d}</q>`,d=>`Your manager describes something as follows. Which term are they describing?<q>${d}</q>`];
+const TF_STEMS=["True or false?","Is this definition correct?","Decide whether this glossary entry is right."];
+
+function mkDef(t){const ds=distractors(t,"def");
+  return {type:"single",kind:"Definition",c:t.c,stem:rnd(DEF_STEMS)(esc(t.term)),terms:[t.id],k:t.term+": "+t.def,
+    opts:shuf([{t:t.def,ok:1,why:"Correct. This is "+t.term+"."}].concat(ds.map(d=>({t:d.def,ok:0,why:"This describes "+d.term+"."}))))}}
+function mkTerm(t){const ds=distractors(t,"term");
+  return {type:"single",kind:"Term",c:t.c,stem:rnd(TERM_STEMS)(esc(t.def)),terms:[t.id],k:t.term+": "+t.def,
+    opts:shuf([{t:t.term,ok:1,why:"Correct."}].concat(ds.map(d=>({t:d.term,ok:0,why:d.term+" means: "+d.def}))))}}
+function mkTF(t){let tru=Math.random()<.5,o=null;if(!tru){o=distractors(t,"def",1)[0];if(!o)tru=true}
+  const def=tru?t.def:o.def;
+  return {type:"tf",kind:"True or false",c:t.c,stem:`${rnd(TF_STEMS)}<q><b>${esc(t.term)}</b>: ${esc(def)}</q>`,terms:[t.id],k:t.term+": "+t.def,
+    opts:[{t:"True",ok:tru?1:0,why:tru?"Correct. The definition matches the term.":"No. That is the definition of "+o.term+"."},
+          {t:"False",ok:tru?0:1,why:tru?"No. This is the right definition.":"Correct. That is the definition of "+(o&&o.term)+"."}]}}
+function mkMatch(ts){ts=shuf(ts);
+  return {type:"match",kind:"Match",c:ts[0].c,stem:"Match each definition to its term.",terms:ts.map(t=>t.id),
+    rows:ts.map(t=>({id:t.id,def:t.def})),choices:shuf(ts.map(t=>({id:t.id,term:t.term})))}}
+function mkBank(q){const y=q.y||"s";
+  if(y==="o"){let p;do{p=shuf(q.o.map((_,i)=>i))}while(p.every((v,i)=>v===i));
+    return {type:"order",kind:"Put in order",c:q.c,stem:esc(q.q).replace(/\n/g,"<br>"),steps:q.o,init:p,k:q.k,bank:q.id}}
+  const n=y==="m"?q.n:1;
+  return {type:y==="m"?"multi":"single",kind:y==="m"?"Choose "+n:"Scenario",n,c:q.c,stem:esc(q.q).replace(/\n/g,"<br>"),k:q.k,bank:q.id,
+    opts:shuf(q.o.map((t,i)=>({t,ok:i<n?1:0,why:q.e?q.e[i]:""})))}}
+function reshuffle(it){it=JSON.parse(JSON.stringify(it));
+  if(it.opts&&it.type!=="tf")it.opts=shuf(it.opts);
+  if(it.type==="order"){let p;do{p=shuf(it.steps.map((_,i)=>i))}while(p.every((v,i)=>v===i));it.init=p}
+  if(it.type==="match")it.choices=shuf(it.choices);
+  return it}
+
+const MIX={mixed:{bank:35,def:20,term:20,tf:13,match:12},defs:{def:32,term:32,tf:18,match:18},scen:{bank:100}};
+function buildPart(topics,n,fmt,termIds){
+  let terms=termIds?TERMS.filter(t=>termIds.includes(t.id)):TERMS.filter(t=>topics.includes(t.c));
+  let bank=termIds?[]:BANK.filter(q=>topics.includes(q.c));
+  terms=byWeak(terms,S.terms);bank=byWeak(bank,S.items);
+  let ti=0,bi=0,last="";const out=[];
+  for(let i=0;i<n;i++){
+    const w=Object.assign({},MIX[fmt]);
+    if(bi>=bank.length)delete w.bank;
+    if(!terms.length){delete w.def;delete w.term;delete w.tf;delete w.match}
+    if(last&&w[last]&&Object.keys(w).length>1)w[last]/=3;
+    const keys=Object.keys(w);if(!keys.length)break;
+    let r=Math.random()*keys.reduce((s,k)=>s+w[k],0),type=keys[0];
+    for(const k of keys){r-=w[k];if(r<0){type=k;break}}
+    last=type;
+    if(type==="bank"){out.push(mkBank(bank[bi++]));continue}
+    if(ti>=terms.length){ti=0;terms=shuf(terms)}
+    const t=terms[ti++];
+    if(type==="match"){out.push(mkMatch([t].concat(shuf(TERMS.filter(x=>x.c===t.c&&x.id!==t.id)).slice(0,3))));continue}
+    out.push(type==="def"?mkDef(t):type==="term"?mkTerm(t):mkTF(t));
+  }
+  return out}
+function buildMock(n){
+  const raw=DOMAINS.map(d=>n*d.w/100),cnt=raw.map(Math.floor);
+  let rem=n-cnt.reduce((a,b)=>a+b,0);
+  raw.map((v,i)=>({i,f:v-Math.floor(v)})).sort((a,b)=>b.f-a.f).slice(0,rem).forEach(o=>cnt[o.i]++);
+  return shuf(DOMAINS.flatMap((d,i)=>buildPart(d.topics,cnt[i],"mixed")))}
+
+/* ---------- grading ---------- */
+function answered(it,a){if(a==null)return false;if(it.type==="multi")return a.length>0;if(it.type==="match")return a.some(x=>x);return true}
+function isRight(it,a){
+  if(a==null)return false;
+  if(it.type==="single"||it.type==="tf")return !!(it.opts[a]&&it.opts[a].ok);
+  if(it.type==="multi"){const want=it.opts.map((o,i)=>o.ok?i:-1).filter(i=>i>=0);return a.length===want.length&&want.every(i=>a.includes(i))}
+  if(it.type==="order")return a.every((v,i)=>v===i);
+  if(it.type==="match")return it.rows.every((r,j)=>a[j]===r.id);
+  return false}
+function record(it,a,ok){
+  bump(S.topics,it.c,ok);
+  if(it.bank)bump(S.items,it.bank,ok);
+  if(it.type==="match")it.rows.forEach((r,j)=>bump(S.terms,r.id,!!a&&a[j]===r.id));
+  else (it.terms||[]).forEach(id=>bump(S.terms,id,ok))}
+
+/* ---------- state ---------- */
+let view="quiz",Q=null,R=null,ui={};
+function startQuiz(cfg,items){
+  if(!items.length){ui.err="There are no questions for that choice. Pick more topics or another format.";render();return}
+  Q={cfg,items,ans:items.map(it=>it.type==="order"?it.init.slice():it.type==="multi"?[]:it.type==="match"?it.rows.map(()=>""):null),
+     done:items.map(()=>false),ok:items.map(()=>null),flag:items.map(()=>false),idx:0,t0:Date.now(),
+     end:cfg.timer?Date.now()+SEC_PER_Q*items.length*1000:null,
+     note:cfg.n&&items.length<cfg.n?`Only ${items.length} questions fit your choice of topics and type, so this quiz is shorter than ${cfg.n}.`:""};
+  R=null;ui={};view=cfg.kind==="mock"?"mock":"quiz";render();window.scrollTo(0,0)}
+function finish(){
+  const fb=Q.cfg.fb;
+  Q.items.forEach((it,i)=>{if(fb==="now"&&Q.done[i])return;const ok=isRight(it,Q.ans[i]);Q.ok[i]=ok;
+    if(answered(it,Q.ans[i]))record(it,Q.ans[i],ok)});
+  const n=Q.items.length,good=Q.ok.filter(x=>x).length,sec=(Date.now()-Q.t0)/1000;
+  S.hist.unshift({d:Date.now(),k:Q.cfg.kind,n,ok:good,sec:Math.round(sec)});S.hist=S.hist.slice(0,50);save();
+  R={cfg:Q.cfg,items:Q.items,ans:Q.ans,ok:Q.ok,n,good,sec};Q=null;ui={};render();window.scrollTo(0,0)}
+setInterval(()=>{if(!Q||!Q.end)return;const el=document.getElementById("timer");const rem=(Q.end-Date.now())/1000;
+  if(rem<=0){finish();return}if(el){el.textContent=fmtT(rem);el.classList.toggle("low",rem<60)}},500);
+
+/* ---------- views ---------- */
+function render(){
+  document.querySelectorAll("#nav button").forEach(b=>b.toggleAttribute("aria-current",false));
+  const nb=document.querySelector(`#nav button[data-v="${view}"]`);if(nb)nb.setAttribute("aria-current","page");
+  if(R&&(view==="quiz"||view==="mock")&&(R.cfg.kind==="mock")===(view==="mock")){app.innerHTML=vResults();return}
+  if(Q&&(view==="quiz"||view==="mock")){app.innerHTML=vRun();return}
+  app.innerHTML=view==="quiz"?vSetup():view==="mock"?vMock():view==="gloss"?vGloss():view==="prog"?vProg():vAbout();
+  if(view==="quiz")syncSetup();
+  if(view==="gloss")renderGlist();
+}
+
+function vSetup(){
+  const st=S.setup||{topics:ALLT.slice(),n:10,fmt:"mixed",fb:"now",timer:false};
+  const sel=new Set(st.topics);
+  const cntT=c=>TERMS.filter(t=>t.c===c).length,cntB=c=>BANK.filter(q=>q.c===c).length;
+  return `<h2>Build a short quiz</h2>
+  <p class="muted">Pick the topics, set how many questions you want, and choose the mix. Questions you got wrong come back more often.</p>
+  ${ui.err?`<div class="confirm">${esc(ui.err)}</div>`:""}
+  <div class="card">
+   <div class="row" style="margin-bottom:12px"><b>Topics</b><button class="btn ghost" data-act="selAll">Select all</button><button class="btn ghost" data-act="selNone">Clear all</button></div>
+   ${DOMAINS.map(d=>`<fieldset><legend><label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" data-dom="${d.id}"> ${esc(d.name)}<span class="w">${d.w}% of the exam</span></label></legend>
+     <div class="topics">${d.topics.map(c=>`<label><input type="checkbox" name="topic" value="${c}" ${sel.has(c)?"checked":""}><span>${esc(TOPIC[c])}<small>${cntT(c)} terms, ${plural(cntB(c),"scenario")}</small></span></label>`).join("")}</div></fieldset>`).join("")}
+   <div class="field"><b>Number of questions</b><div class="row"><input type="number" id="cnt" min="1" max="200" value="${st.n}"><span class="muted small" id="avail"></span></div></div>
+   <div class="field"><b>Question types</b><div class="opts-inline">
+     ${[["mixed","Mixed (definitions and scenarios)"],["defs","Definitions and terms only"],["scen","Scenarios only"]].map(([v,l])=>`<label><input type="radio" name="fmt" value="${v}" ${st.fmt===v?"checked":""}>${l}</label>`).join("")}</div></div>
+   <div class="field"><b>Feedback</b><div class="opts-inline">
+     <label><input type="radio" name="fb" value="now" ${st.fb==="now"?"checked":""}>After each question</label>
+     <label><input type="radio" name="fb" value="end" ${st.fb==="end"?"checked":""}>At the end</label></div></div>
+   <div class="field"><label class="row" style="gap:8px;cursor:pointer"><input type="checkbox" id="tmr" ${st.timer?"checked":""}> Timer: ${SEC_PER_Q} seconds per question, the same pace as the real exam</label></div>
+   <button class="btn primary" data-act="startQuiz">Start quiz</button>
+  </div>`}
+function selTopics(){return [...app.querySelectorAll('input[name=topic]:checked')].map(x=>x.value)}
+function syncSetup(){
+  const sel=new Set(selTopics());
+  app.querySelectorAll("input[data-dom]").forEach(b=>{const d=DOMAINS.find(x=>x.id===b.dataset.dom);const k=d.topics.filter(t=>sel.has(t)).length;b.checked=k===d.topics.length;b.indeterminate=k>0&&k<d.topics.length});
+  const nt=TERMS.filter(t=>sel.has(t.c)).length,nb=BANK.filter(q=>sel.has(q.c)).length,a=document.getElementById("avail");
+  if(a)a.textContent=`Selected: ${sel.size} topics, ${nt} terms, ${plural(nb,"scenario question")}.`}
+
+function vMock(){
+  const n=ui.mockN||150;
+  return `<h2>Mock exam</h2>
+  <p class="muted">A full-length practice run across all four domains, weighted like the real CAPM exam. You see the results at the end, as in the test centre.</p>
+  <div class="card">
+   <table><tr><th>Domain</th><th>Weight</th></tr>${DOMAINS.map(d=>`<tr><td>${esc(d.name)}</td><td>${d.w}%</td></tr>`).join("")}</table>
+   <div class="field"><b>Number of questions</b><div class="row"><input type="number" id="mcnt" min="10" max="200" value="${n}"><span class="muted small">The real exam has 150 questions in 3 hours.</span></div></div>
+   <div class="field"><label class="row" style="gap:8px;cursor:pointer"><input type="checkbox" id="mtmr" ${ui.mockT===false?"":"checked"}> Timer: ${SEC_PER_Q} seconds per question</label></div>
+   <button class="btn primary" data-act="startMock">Start mock exam</button>
+  </div>
+  <div class="note small">The real exam allows a 10-minute break after question 75, and you cannot go back to the first half afterwards. Here you can move freely and flag questions to review.</div>`}
+
+/* ----- runner ----- */
+function vRun(){
+  const i=Q.idx,it=Q.items[i],n=Q.items.length,a=Q.ans[i],now=Q.cfg.fb==="now",done=now&&Q.done[i];
+  const rem=Q.end?(Q.end-Date.now())/1000:0;
+  let h=`<div class="bar"><b>Question ${i+1} of ${n}</b><span class="chip acc">${esc(TOPIC[it.c])}</span>
+    ${Q.end?`<span class="timer${rem<60?" low":""}" id="timer">${fmtT(rem)}</span>`:`<span style="margin-left:auto"></span>`}
+    <button class="btn ghost" data-act="quit">Quit</button></div>
+    <div class="prog"><i style="width:${pct(i+(done?1:0),n)}%"></i></div>`;
+  if(ui.quit)h+=`<div class="confirm"><b>Quit this ${Q.cfg.kind==="mock"?"mock exam":"quiz"}?</b> Answers you have not checked will not be saved.<div class="row"><button class="btn danger" data-act="quitYes">Quit</button><button class="btn" data-act="quitNo">Keep going</button></div></div>`;
+  if(Q.note&&i===0)h+=`<div class="note small">${esc(Q.note)}</div>`;
+  h+=`<article class="card"><div class="kind">${esc(it.kind)}</div><div class="stem">${it.stem}</div>${body(it,a,done,!done)}`;
+  if(done)h+=feedback(it,a);
+  h+=`</article>`;
+  const nav=[];
+  if(now){
+    if(!done&&it.type!=="single"&&it.type!=="tf")nav.push(`<button class="btn primary" data-act="check" ${answered(it,a)?"":"disabled"}>Check answer</button>`);
+    if(done)nav.push(i<n-1?`<button class="btn primary" data-act="next">Next question</button>`:`<button class="btn primary" data-act="finish">See results</button>`);
+    if(!done)nav.push(`<button class="btn ghost" data-act="skip">Skip</button>`);
+  }else{
+    nav.push(`<button class="btn" data-act="prev" ${i?"":"disabled"}>Previous</button>`);
+    nav.push(i<n-1?`<button class="btn primary" data-act="next">Next</button>`:`<button class="btn primary" data-act="finish">Finish</button>`);
+    nav.push(`<button class="btn ghost" data-act="flag">${Q.flag[i]?"Remove flag":"Flag for review"}</button>`);
+    nav.push(`<button class="btn ghost" data-act="finish">Finish now</button>`);
+  }
+  h+=`<div class="nav">${nav.join("")}<span class="muted small" style="margin-left:auto">Keys: <kbd>1</kbd>–<kbd>4</kbd> to answer, <kbd>Enter</kbd> to go on</span></div>`;
+  if(ui.fin){const un=Q.items.filter((x,j)=>!answered(x,Q.ans[j])&&!(now&&Q.done[j])).length;
+    h+=`<div class="confirm"><b>${un?plural(un,"question")+" still unanswered.":"Finish now?"}</b> ${un?"They will count as wrong.":""}<div class="row"><button class="btn danger" data-act="finishYes">Finish</button><button class="btn" data-act="finishNo">Go back</button></div></div>`}
+  if(!now){h+=`<div class="grid">${Q.items.map((x,j)=>`<button data-act="jump" data-i="${j}" class="${answered(x,Q.ans[j])?"ans":""} ${Q.flag[j]?"flag":""} ${j===i?"cur":""}" title="Question ${j+1}">${j+1}</button>`).join("")}</div>`}
+  return h}
+
+function body(it,a,done,live){
+  if(it.type==="single"||it.type==="tf"){
+    const cls=it.type==="tf"?"tf":"opts";
+    return `<div class="${cls}">${it.opts.map((o,j)=>{
+      let c="opt";if(a===j)c+=" sel";if(done){c+=" done";if(o.ok)c+=" ok";else if(a===j)c+=" bad"}
+      const why=done&&(o.ok||a===j)&&o.why?`<span class="why">${esc(o.why)}</span>`:"";
+      return `<button class="${c}" ${live?`data-act="pick" data-i="${j}"`:"tabindex=-1"}>${it.type==="tf"?"":`<span class="let">${LET[j]}</span>`}<span>${esc(o.t)}${why}</span></button>`}).join("")}</div>`}
+  if(it.type==="multi"){
+    return `<div class="opts">${it.opts.map((o,j)=>{const on=a&&a.includes(j);let c="opt";if(on)c+=" sel";if(done){c+=" done";if(o.ok)c+=" ok";else if(on)c+=" bad"}
+      const why=done&&(o.ok||on)&&o.why?`<span class="why">${esc(o.why)}</span>`:"";
+      return `<label class="${c}"><input type="checkbox" ${on?"checked":""} ${live?`data-chg="mtog" data-i="${j}"`:"disabled"}><span>${esc(o.t)}${why}</span></label>`}).join("")}</div>`}
+  if(it.type==="order"){
+    return `<div class="ord">${a.map((s,j)=>{let c="it";if(done)c+=s===j?" ok":" bad";
+      return `<div class="${c}"><b>${j+1}.</b><span>${esc(it.steps[s])}</span>${live?`<button class="mv" data-act="up" data-i="${j}" ${j?"":"disabled"} aria-label="Move up">▲</button><button class="mv" data-act="down" data-i="${j}" ${j<a.length-1?"":"disabled"} aria-label="Move down">▼</button>`:""}</div>`}).join("")}</div>
+      ${live?`<p class="muted small">Use the arrows to arrange the steps, top to bottom.</p>`:""}`}
+  if(it.type==="match"){
+    return it.rows.map((r,j)=>{let c="mrow";if(done)c+=a[j]===r.id?" ok":" bad";
+      const right=TBYID[r.id].term;
+      return `<div class="${c}"><div>${esc(r.def)}</div><div>${live?`<select data-chg="msel" data-i="${j}"><option value="">Choose a term</option>${it.choices.map(ch=>`<option value="${ch.id}" ${a[j]===ch.id?"selected":""}>${esc(ch.term)}</option>`).join("")}</select>`:
+        `<b>${a[j]?esc(TBYID[a[j]].term):"No answer"}</b>${done&&a[j]!==r.id?`<div class="small">Correct: ${esc(right)}</div>`:""}`}</div></div>`}).join("")}
+  return ""}
+
+function feedback(it,a){
+  const ok=isRight(it,a);let h=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Correct.":answered(it,a)?"Not quite.":"No answer."}</b>`;
+  if(it.type==="order"&&!ok)h+=`<div style="margin-top:6px">Correct order:<ol style="margin:4px 0 0">${it.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>`;
+  if(it.type==="match"){const g=it.rows.filter((r,j)=>a[j]===r.id).length;h+=` You matched ${g} of ${it.rows.length}.`}
+  if(it.type==="multi"&&!ok)h+=` The ${it.n} correct answers are highlighted.`;
+  if(it.k)h+=`<div class="key">Key idea: ${esc(it.k)}</div>`;
+  return h+`</div>`}
+
+/* ----- results ----- */
+function vResults(){
+  const r=R,p=pct(r.good,r.n),mock=r.cfg.kind==="mock";
+  const by={};r.items.forEach((it,i)=>{const t=by[it.c]||(by[it.c]={n:0,ok:0});t.n++;if(r.ok[i])t.ok++});
+  const dom={};r.items.forEach((it,i)=>{const d=T2D[it.c],t=dom[d]||(dom[d]={n:0,ok:0});t.n++;if(r.ok[i])t.ok++});
+  const order=r.items.map((_,i)=>i).sort((x,y)=>(r.ok[x]?1:0)-(r.ok[y]?1:0)||x-y);
+  const missed=r.ok.filter(x=>!x).length;
+  return `<h2>${mock?"Mock exam results":"Quiz results"}</h2>
+  <div class="card"><div class="row" style="gap:24px"><div class="big">${p}%</div><div><b>${r.good} of ${r.n} correct</b><div class="muted small">Time: ${fmtT(r.sec)}${mock?". There is no official pass mark, so treat this as a rough guide; many learners aim for 75% or more on practice tests.":""}</div></div></div>
+   <div class="row" style="margin-top:14px">${missed?`<button class="btn primary" data-act="retry">Retry the ${plural(missed,"missed question")}</button>`:""}<button class="btn" data-act="again">${mock?"New mock exam":"New quiz"}</button></div></div>
+  ${mock?`<h3>By domain</h3><table><tr><th>Domain</th><th>Score</th><th></th></tr>${DOMAINS.filter(d=>dom[d.id]).map(d=>{const t=dom[d.id];return `<tr><td>${esc(d.name)}</td><td>${t.ok}/${t.n}</td><td><div class="meter"><i style="width:${pct(t.ok,t.n)}%"></i></div></td></tr>`}).join("")}</table>`:""}
+  <h3>By topic</h3><table><tr><th>Topic</th><th>Score</th><th></th></tr>${ALLT.filter(c=>by[c]).map(c=>`<tr><td>${esc(TOPIC[c])}</td><td>${by[c].ok}/${by[c].n}</td><td><div class="meter"><i style="width:${pct(by[c].ok,by[c].n)}%"></i></div></td></tr>`).join("")}</table>
+  <h3>Review</h3><p class="muted small">Missed questions are listed first.</p>
+  ${order.map(i=>{const it=r.items[i],ok=r.ok[i];return `<details ${!ok&&i===order[0]?"open":""}><summary><span class="st ${ok?"ok":"bad"}">${ok?"✓":"✗"}</span><span>${i+1}. ${esc(it.kind)} · ${esc(TOPIC[it.c])}</span></summary><div class="body"><div class="stem" style="font-size:17px">${it.stem}</div>${body(it,r.ans[i],true,false)}${feedback(it,r.ans[i])}</div></details>`}).join("")}`}
+
+/* ----- glossary ----- */
+function vGloss(){
+  return `<h2>Glossary</h2><p class="muted">${TERMS.length} key terms and concepts for the CAPM exam, in plain words. A tick shows terms you have answered correctly.</p>
+  <div class="row" style="margin-bottom:14px"><input type="search" id="gq" placeholder="Search terms or definitions" value="${esc(ui.gq||"")}" style="flex:1;min-width:200px">
+  <select id="gt"><option value="">All topics</option>${DOMAINS.map(d=>`<optgroup label="${esc(d.name)}">${d.topics.map(c=>`<option value="${c}" ${ui.gt===c?"selected":""}>${esc(TOPIC[c])}</option>`).join("")}</optgroup>`).join("")}</select></div>
+  <div id="gquiz"></div><div id="glist"></div>`}
+function renderGlist(){
+  const q=(ui.gq||"").trim().toLowerCase(),c=ui.gt||"";
+  const list=TERMS.filter(t=>(!c||t.c===c)&&(!q||t.term.toLowerCase().includes(q)||t.def.toLowerCase().includes(q)));
+  const gz=document.getElementById("gquiz");
+  if(gz)gz.innerHTML=c?`<div class="row" style="margin-bottom:10px"><button class="btn primary" data-act="quizTopic" data-c="${c}">Quiz this topic (10 questions)</button></div>`:"";
+  let h="",cur="";
+  list.forEach(t=>{if(!q&&t.c!==cur){cur=t.c;h+=`<h3>${esc(TOPIC[cur])}</h3>`}
+    const r=S.terms[t.id];const m=r?(r.last?"✓ ":"✗ ")+`${r.r} right, ${r.w} wrong`:"";
+    h+=`<div class="gl"><b>${esc(t.term)}</b>${q?` <span class="m">· ${esc(TOPIC[t.c])}</span>`:""}<div>${esc(t.def)}</div>${m?`<div class="m">${m}</div>`:""}</div>`});
+  document.getElementById("glist").innerHTML=h||`<p class="muted">No terms match.</p>`}
+
+/* ----- progress ----- */
+function weakTerms(){return TERMS.filter(t=>{const r=S.terms[t.id];return r&&r.w>0&&(r.last===0||r.w>=r.r)}).sort((a,b)=>{const x=S.terms[a.id],y=S.terms[b.id];return (y.w-y.r)-(x.w-x.r)})}
+function vProg(){
+  const tot=Object.values(S.topics).reduce((s,r)=>({r:s.r+r.r,w:s.w+r.w}),{r:0,w:0});
+  const seen=TERMS.filter(t=>S.terms[t.id]).length,mast=TERMS.filter(t=>{const r=S.terms[t.id];return r&&r.last&&r.r>r.w}).length;
+  const wk=weakTerms();
+  return `<h2>Your progress</h2>
+  <div class="tiles"><div class="tile"><b>${tot.r+tot.w}</b><span>questions answered</span></div><div class="tile"><b>${pct(tot.r,tot.r+tot.w)}%</b><span>answered correctly</span></div>
+   <div class="tile"><b>${seen}/${TERMS.length}</b><span>terms practised</span></div><div class="tile"><b>${mast}</b><span>terms you know well</span></div></div>
+  <h3>By topic</h3>
+  ${DOMAINS.map(d=>{const dt=d.topics.reduce((s,c)=>{const r=S.topics[c];return r?{r:s.r+r.r,w:s.w+r.w}:s},{r:0,w:0});
+   return `<table style="margin-bottom:16px"><tr><th>${esc(d.name)} · ${d.w}%</th><th>${dt.r+dt.w?pct(dt.r,dt.r+dt.w)+"%":""}</th><th style="width:30%"></th></tr>
+   ${d.topics.map(c=>{const r=S.topics[c],n=r?r.r+r.w:0;return `<tr><td>${esc(TOPIC[c])}</td><td class="small">${n?`${pct(r.r,n)}% of ${n}`:`<span class="muted">not tried yet</span>`}</td><td><div class="meter"><i style="width:${n?pct(r.r,n):0}%"></i></div></td></tr>`}).join("")}</table>`}).join("")}
+  <h3>Terms to work on</h3>
+  ${wk.length?`<p class="muted small">Terms you missed last time or more often than you got right.</p>
+   ${wk.slice(0,15).map(t=>{const r=S.terms[t.id];return `<div class="gl"><b>${esc(t.term)}</b> <span class="m">· ${r.r} right, ${r.w} wrong</span><div>${esc(t.def)}</div></div>`}).join("")}
+   <div class="row" style="margin-top:12px"><button class="btn primary" data-act="weakQuiz">Quiz these terms</button></div>`:`<p class="muted">Nothing yet. Terms you miss will show up here.</p>`}
+  <h3>Recent quizzes</h3>
+  ${S.hist.length?`<table><tr><th>When</th><th>Type</th><th>Score</th><th>Time</th></tr>${S.hist.slice(0,10).map(h=>`<tr><td>${new Date(h.d).toLocaleString()}</td><td>${h.k==="mock"?"Mock exam":"Topic quiz"}</td><td>${h.ok}/${h.n} (${pct(h.ok,h.n)}%)</td><td>${fmtT(h.sec)}</td></tr>`).join("")}</table>`:`<p class="muted">No quizzes yet.</p>`}
+  <h3>Reset</h3><p class="muted small">Progress is saved in this browser on this device only.</p>
+  ${ui.reset?`<div class="confirm"><b>Delete all your progress?</b> This cannot be undone.<div class="row"><button class="btn danger" data-act="resetYes">Delete progress</button><button class="btn" data-act="resetNo">Cancel</button></div></div>`:`<button class="btn" data-act="reset">Reset progress</button>`}`}
+
+/* ----- about ----- */
+function vAbout(){
+  return `<h2>About the CAPM exam</h2>
+  <div class="card"><table>
+   <tr><td><b>Full name</b></td><td>Certified Associate in Project Management, from PMI</td></tr>
+   <tr><td><b>Questions</b></td><td>150 (135 scored and 15 unscored pretest questions you cannot tell apart)</td></tr>
+   <tr><td><b>Time</b></td><td>3 hours, with one optional 10-minute break after question 75</td></tr>
+   <tr><td><b>Question types</b></td><td>Multiple choice, multiple response, matching, hotspot and fill in the blank</td></tr>
+   <tr><td><b>Pace</b></td><td>About ${SEC_PER_Q} seconds per question</td></tr></table></div>
+  <h3>Exam domains</h3>
+  <table><tr><th>Domain</th><th>Weight</th><th>Topics in this trainer</th></tr>${DOMAINS.map(d=>`<tr><td><b>${esc(d.name)}</b></td><td>${d.w}%</td><td class="small">${d.topics.map(c=>esc(TOPIC[c])).join(", ")}</td></tr>`).join("")}</table>
+  <h3>How this trainer works</h3>
+  <ul>
+   <li><b>Topic quiz:</b> pick topics and a number of questions. Definition questions are built from the glossary in several shapes (definition, term, true or false, matching), so you learn the concept and not the look of the answer.</li>
+   <li><b>Scenarios:</b> ${BANK.length} handwritten situation, calculation, multiple-response and ordering questions with an explanation for every option.</li>
+   <li><b>Mock exam:</b> all domains, weighted like the real exam, timed, results at the end.</li>
+   <li><b>Progress:</b> questions you miss come back more often, and weak terms are listed for a focused quiz.</li>
+  </ul>
+  <div class="note small">This is an unofficial study aid. It is not affiliated with or endorsed by PMI, and its questions are not real exam questions. The content follows the CAPM exam content outline and PMBOK 8 concepts, including the six principles and seven performance domains. Check pmi.org for the current exam details before you book. A PMP section is planned next.</div>`}
+
+/* ---------- events ---------- */
+const A={
+ tab:b=>{view=b.dataset.v;ui.quit=ui.fin=ui.reset=false;if(R&&view!=="quiz"&&view!=="mock")R=null;render();window.scrollTo(0,0)},
+ selAll:()=>{app.querySelectorAll('input[name=topic]').forEach(x=>x.checked=true);syncSetup()},
+ selNone:()=>{app.querySelectorAll('input[name=topic]').forEach(x=>x.checked=false);syncSetup()},
+ startQuiz:()=>{const topics=selTopics(),n=Math.max(1,Math.min(200,parseInt(document.getElementById("cnt").value,10)||10));
+   const fmt=(app.querySelector('input[name=fmt]:checked')||{}).value||"mixed",fb=(app.querySelector('input[name=fb]:checked')||{}).value||"now",timer=document.getElementById("tmr").checked;
+   S.setup={topics,n,fmt,fb,timer};save();ui.err="";
+   if(!topics.length){ui.err="Pick at least one topic.";render();return}
+   const items=buildPart(topics,n,fmt);
+   startQuiz({kind:"quiz",fb,timer,fmt,topics,n},items)},
+ startMock:()=>{const n=Math.max(10,Math.min(200,parseInt(document.getElementById("mcnt").value,10)||150));ui.mockN=n;ui.mockT=document.getElementById("mtmr").checked;
+   startQuiz({kind:"mock",fb:"end",timer:ui.mockT},buildMock(n))},
+ quizTopic:b=>{startQuiz({kind:"quiz",fb:"now",timer:false,fmt:"mixed",topics:[b.dataset.c]},buildPart([b.dataset.c],10,"mixed"))},
+ weakQuiz:()=>{const ids=weakTerms().slice(0,15).map(t=>t.id);startQuiz({kind:"quiz",fb:"now",timer:false,fmt:"defs"},buildPart([],Math.min(20,Math.max(5,ids.length)),"defs",ids))},
+ pick:b=>{const i=+b.dataset.i;Q.ans[Q.idx]=i;if(Q.cfg.fb==="now")check();else render()},
+ check:()=>check(),
+ up:b=>{const j=+b.dataset.i,a=Q.ans[Q.idx];[a[j-1],a[j]]=[a[j],a[j-1]];render()},
+ down:b=>{const j=+b.dataset.i,a=Q.ans[Q.idx];[a[j+1],a[j]]=[a[j],a[j+1]];render()},
+ next:()=>{if(Q.idx<Q.items.length-1){Q.idx++;ui.fin=false;render();window.scrollTo(0,0)}},
+ prev:()=>{if(Q.idx>0){Q.idx--;ui.fin=false;render();window.scrollTo(0,0)}},
+ jump:b=>{Q.idx=+b.dataset.i;ui.fin=false;render()},
+ skip:()=>{if(Q.idx<Q.items.length-1){Q.idx++;render();window.scrollTo(0,0)}else{ui.fin=true;render()}},
+ flag:()=>{Q.flag[Q.idx]=!Q.flag[Q.idx];render()},
+ finish:()=>{if(Q.cfg.fb==="now"&&Q.done.every(x=>x)){finish();return}ui.fin=true;render()},
+ finishYes:()=>finish(),finishNo:()=>{ui.fin=false;render()},
+ quit:()=>{ui.quit=true;render()},quitNo:()=>{ui.quit=false;render()},
+ quitYes:()=>{if(Q.cfg.fb==="now")save();Q=null;ui={};render()},
+ retry:()=>{const items=R.items.filter((_,i)=>!R.ok[i]).map(reshuffle);startQuiz(Object.assign({},R.cfg,{timer:false,fb:R.cfg.kind==="mock"?"now":R.cfg.fb,kind:"quiz"}),shuf(items))},
+ again:()=>{const mock=R.cfg.kind==="mock";R=null;view=mock?"mock":"quiz";render()},
+ reset:()=>{ui.reset=true;render()},resetNo:()=>{ui.reset=false;render()},
+ resetYes:()=>{S=fresh();save();ui.reset=false;render()}
+};
+function check(){const i=Q.idx,it=Q.items[i];if(Q.done[i]||!answered(it,Q.ans[i]))return;const ok=isRight(it,Q.ans[i]);Q.done[i]=true;Q.ok[i]=ok;record(it,Q.ans[i],ok);save();render()}
+app.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b&&!b.disabled&&A[b.dataset.act])A[b.dataset.act](b,e)});
+document.getElementById("nav").addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b)A.tab(b)});
+app.addEventListener("change",e=>{const t=e.target;
+  if(t.name==="topic"||t.dataset.dom){if(t.dataset.dom){const d=DOMAINS.find(x=>x.id===t.dataset.dom);app.querySelectorAll('input[name=topic]').forEach(x=>{if(d.topics.includes(x.value))x.checked=t.checked})}syncSetup();return}
+  if(t.dataset.chg==="mtog"){const j=+t.dataset.i,a=Q.ans[Q.idx];const k=a.indexOf(j);if(t.checked&&k<0)a.push(j);if(!t.checked&&k>=0)a.splice(k,1);render();return}
+  if(t.dataset.chg==="msel"){Q.ans[Q.idx][+t.dataset.i]=t.value;
+    const btn=app.querySelector('[data-act=check]');if(btn)btn.disabled=!answered(Q.items[Q.idx],Q.ans[Q.idx]);return}
+  if(t.id==="gt"){ui.gt=t.value;renderGlist()}});
+app.addEventListener("input",e=>{if(e.target.id==="gq"){ui.gq=e.target.value;renderGlist()}});
+document.addEventListener("keydown",e=>{
+  if(!Q||ui.quit||ui.fin||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
+  const it=Q.items[Q.idx],done=Q.cfg.fb==="now"&&Q.done[Q.idx];
+  if(!done&&(it.type==="single"||it.type==="tf")){const k=/^[1-8]$/.test(e.key)?+e.key-1:LET.toLowerCase().indexOf(e.key.toLowerCase());
+    if(e.key.length===1&&k>=0&&k<it.opts.length){e.preventDefault();A.pick({dataset:{i:k}});return}}
+  if(e.key==="Enter"){e.preventDefault();
+    if(Q.cfg.fb==="now"){if(!done)check();else if(Q.idx<Q.items.length-1)A.next();else finish()}
+    else{if(Q.idx<Q.items.length-1)A.next();else A.finish()}}});
+render();
+</script>
+</body>
+</html>
