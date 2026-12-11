@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CAPM Trainer</title>
-<meta name="claude:search" content="CAPM exam practice trainer with topic quizzes on definitions and concepts, glossary, timed mock exam and progress tracking">
+<title>CAPM and PMP Trainer</title>
+<meta name="claude:search" content="CAPM and PMP exam practice trainer with topic quizzes on definitions and concepts, glossary, timed mock exam and progress tracking">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%2300a86b%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2718%27 font-family=%27Arial%27 font-weight=%27bold%27 fill=%27white%27 text-anchor=%27middle%27%3EC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -154,12 +154,18 @@ details .body{padding:0 12px 12px}
 .gl .fd i{font-style:normal;font-weight:700}
 .note{background:var(--soft);border-left:6px solid var(--acc);padding:10px 14px;margin:12px 0}
 kbd{border:1px solid var(--muted);padding:0 5px;font-size:13px}
+.xsw{display:inline-flex;border:2px solid var(--line);align-self:center}
+.xsw button{background:var(--card);border:0;padding:3px 12px;font-weight:800;cursor:pointer}
+.xsw button+button{border-left:2px solid var(--line)}
+.xsw button[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink)}
+.case{border:2px dashed var(--muted);background:var(--soft);padding:10px 14px;margin:0 0 14px;font-size:15px}
+.case b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
 footer{max-width:920px;margin:0 auto;padding:0 18px 30px;font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
 <header>
-  <div class="top"><span class="brand">CAPM Trainer</span><span class="tag">Unofficial practice</span></div>
+  <div class="top"><span class="brand" id="brand">CAPM Trainer</span><span class="xsw" id="xsw" role="group" aria-label="Exam"><button data-x="capm">CAPM</button><button data-x="pmp">PMP</button></span><span class="tag">Unofficial practice</span></div>
   <nav id="nav">
     <button data-act="tab" data-v="quiz">Topic quiz</button>
     <button data-act="tab" data-v="mock">Mock exam</button>
@@ -171,37 +177,87 @@ footer{max-width:920px;margin:0 auto;padding:0 18px 30px;font-size:13px;color:va
 <main id="app"></main>
 <footer>Unofficial study aid, not affiliated with or endorsed by PMI. CAPM, PMP and PMBOK are marks of the Project Management Institute. All questions and definitions are original and written for practice. Progress is saved in this browser only.</footer>
 
-<script src="glossary.js?v=6"></script>
-<script src="questions.js?v=6"></script>
-<script src="questions-more.js?v=6"></script>
-<script src="questions-extra.js?v=6"></script>
-<script src="formulas.js?v=6"></script>
+<script src="glossary.js?v=7"></script>
+<script src="questions.js?v=7"></script>
+<script src="questions-more.js?v=7"></script>
+<script src="questions-extra.js?v=7"></script>
+<script src="formulas.js?v=7"></script>
+<script src="glossary-pmp.js?v=7"></script>
+<script src="pmp-people.js?v=7"></script>
+<script src="pmp-process.js?v=7"></script>
+<script src="pmp-business.js?v=7"></script>
+<script src="pmp-cases.js?v=7"></script>
 <script>
 "use strict";
 /* ---------- data ---------- */
-const DOMAINS=[
+const CAPM_DOMAINS=[
  {id:"f",name:"Fundamentals and core concepts",w:36,topics:["proj","life","pg","prin","org","stk","docs","comm","risk","qual","lead","est"]},
  {id:"p",name:"Predictive, plan-based methods",w:17,topics:["scope","sched","cost","chg"]},
  {id:"a",name:"Agile frameworks and methods",w:20,topics:["agval","scrum","kan","aplan"]},
  {id:"b",name:"Business analysis frameworks",w:27,topics:["ba","elic","req","prio","acc"]}
 ];
-const TOPIC={proj:"Projects, programs & operations",life:"Life cycles & development approaches",pg:"Process groups & knowledge areas",prin:"PMBOK 8 principles & domains",org:"Organizations, PMO & environment",stk:"Stakeholders & roles",docs:"Charter, plans & baselines",comm:"Communication",risk:"Risk",qual:"Quality & problem-solving tools",lead:"Leadership, teams & models",est:"Estimating & decision methods",scope:"Scope & WBS",sched:"Schedule",cost:"Cost & earned value",chg:"Change control & procurement",agval:"Agile mindset & values",scrum:"Scrum",kan:"Kanban & Lean",aplan:"Adaptive planning & metrics",ba:"Business analysis & business case",elic:"Elicitation techniques",req:"Requirements & traceability",prio:"Prioritization & roadmaps",acc:"Validation & acceptance"};
-const T2D={};DOMAINS.forEach(d=>d.topics.forEach(t=>T2D[t]=d.id));
-const ALLT=DOMAINS.flatMap(d=>d.topics);
-const TERMS=(window.GLOSS||[]).map((g,i)=>({id:"t"+i,c:g[0],term:g[1],def:g[2]}));
-const TBYID={};TERMS.forEach(t=>TBYID[t.id]=t);
-const FORMS=(window.FORMULAS||[]).map((f,i)=>Object.assign({id:"f"+i},f));
+const CAPM_TOPIC={proj:"Projects, programs & operations",life:"Life cycles & development approaches",pg:"Process groups & knowledge areas",prin:"PMBOK 8 principles & domains",org:"Organizations, PMO & environment",stk:"Stakeholders & roles",docs:"Charter, plans & baselines",comm:"Communication",risk:"Risk",qual:"Quality & problem-solving tools",lead:"Leadership, teams & models",est:"Estimating & decision methods",scope:"Scope & WBS",sched:"Schedule",cost:"Cost & earned value",chg:"Change control & procurement",agval:"Agile mindset & values",scrum:"Scrum",kan:"Kanban & Lean",aplan:"Adaptive planning & metrics",ba:"Business analysis & business case",elic:"Elicitation techniques",req:"Requirements & traceability",prio:"Prioritization & roadmaps",acc:"Validation & acceptance"};
+const PMP_DOMAINS=[
+ {id:"pe",name:"People",w:33,topics:["x_vis","x_team","x_conf","x_stk","x_com"]},
+ {id:"pr",name:"Process",w:41,topics:["x_plan","x_agile","x_scope","x_res","x_fin","x_qual","x_sch","x_stat","x_close"]},
+ {id:"be",name:"Business environment",w:26,topics:["x_gov","x_cmp","x_chg","x_imp","x_risk","x_ci","x_ext"]}
+];
+const PMP_TOPIC={x_vis:"Shared vision & leadership styles",x_team:"Team building, empowerment & roles",x_conf:"Conflict & ground rules",x_stk:"Stakeholder engagement & expectations",x_com:"Communication, reporting & knowledge transfer",
+ x_plan:"Development approach & integrated planning",x_agile:"Agile & hybrid delivery practices",x_scope:"Scope, requirements & value delivery",x_res:"Resources & procurement",x_fin:"Finance, reserves & business case",x_qual:"Quality & cost of quality",x_sch:"Schedule",x_stat:"Status, metrics & artifacts",x_close:"Closure & transition",
+ x_gov:"Governance, PMO & escalation",x_cmp:"Compliance",x_chg:"Change control",x_imp:"Impediments & issues",x_risk:"Risk",x_ci:"Continuous improvement & organizational change",x_ext:"External business environment"};
+/* the shared glossary and formula sheet are regrouped by PMP topic */
+const TMAP={proj:"x_gov",life:"x_plan",pg:"x_plan",prin:"x_plan",org:"x_gov",stk:"x_stk",docs:"x_plan",comm:"x_com",risk:"x_risk",qual:"x_qual",lead:"x_team",est:"x_plan",scope:"x_scope",sched:"x_sch",cost:"x_fin",chg:"x_chg",agval:"x_agile",scrum:"x_agile",kan:"x_agile",aplan:"x_agile",ba:"x_scope",elic:"x_scope",req:"x_scope",prio:"x_scope",acc:"x_close"};
+const TOVR={};[
+ ["x_scope","Business value|Outcome|Benefits management plan"],
+ ["x_vis","Principle: Be an accountable leader|Servant leadership|Situational leadership|Emotional intelligence"],
+ ["x_team","Principle: Build an empowered culture"],
+ ["x_conf","Collaborate / problem solve|Compromise / reconcile|Smooth / accommodate|Force / direct|Withdraw / avoid|Team charter"],
+ ["x_imp","Issue|Workaround|Issue log"],
+ ["x_ci","Lessons learned register|Kaizen"],
+ ["x_chg","Change log"],
+ ["x_res","Firm fixed price contract|Cost-plus-fixed-fee contract|Time and materials contract|Statement of work (SOW)|Request for proposal (RFP)|Make-or-buy analysis|Bidder conference|Source selection criteria|Procurement management|Resource leveling|Resource smoothing"],
+ ["x_sch","Schedule variance (SV)|Schedule performance index (SPI)"],
+ ["x_stat","Burndown chart|Burnup chart|Cumulative flow diagram|Information radiator"],
+ ["x_fin","Business case|Net present value (NPV)|Return on investment (ROI)|Payback period|Benefit-cost ratio (BCR)|Internal rate of return (IRR)|Opportunity cost|Sunk cost|Feasibility study"],
+ ["x_qual","Verification|Validation|Regression testing"],
+ ["x_gov","Phase gate"],
+ ["x_ext","SWOT analysis"],
+ ["x_cmp","Principle: Integrate sustainability"]
+].forEach(([c,l])=>l.split("|").forEach(n=>TOVR[n]=c));
+const FMAP=Object.assign({},TMAP,{chg:"x_res",ba:"x_fin"});
+const FOVR={"Schedule variance (SV)":"x_sch","Schedule performance index (SPI)":"x_sch"};
+const GL_C=(window.GLOSS||[]).map((g,i)=>({id:"t"+i,c:g[0],term:g[1],def:g[2]}));
+const GL_P=(window.GLOSS_PMP||[]).map((g,i)=>({id:"u"+i,c:g[0],term:g[1],def:g[2]}));
+const FL=(window.FORMULAS||[]).map((f,i)=>Object.assign({id:"f"+i},f));
+const PCASES=window.PCASES||{};
 const fRHS=x=>{const i=x.indexOf(" = ");return i<0?null:x.slice(i+3)};
 /* formulas that can be asked as a question: the main form has a short right-hand side with an operator */
-const FQ=FORMS.filter(f=>{if(f.nq)return false;const r=fRHS(f.f[0][0]);return r&&r.length<80&&/[\/×−+Σ√±(]/.test(r)});
-const BANK=(window.QBANK||[]).map((q,i)=>Object.assign({},q,{id:"q"+i}));
-const SEC_PER_Q=72;
+const isFQ=f=>{if(f.nq)return false;const r=fRHS(f.f[0][0]);return !!(r&&r.length<80&&/[\/×−+Σ√±(]/.test(r))};
+const DEFMIX={def:32,term:32,tf:18,match:18,form:12};
+function mkExam(o){const T2D={};o.domains.forEach(d=>d.topics.forEach(t=>T2D[t]=d.id));const TBYID={};o.terms.forEach(t=>TBYID[t.id]=t);
+  return Object.assign(o,{T2D,ALLT:o.domains.flatMap(d=>d.topics),TBYID,FQ:o.forms.filter(isFQ)})}
+const EXAMS={
+ capm:mkExam({id:"capm",name:"CAPM",key:"capm-trainer.v1",sec:72,mockN:150,domains:CAPM_DOMAINS,topic:CAPM_TOPIC,terms:GL_C,forms:FL,
+  bank:(window.QBANK||[]).map((q,i)=>Object.assign({},q,{id:"q"+i})),
+  mix:{mixed:{bank:35,def:20,term:20,tf:13,match:12,form:8},defs:DEFMIX,scen:{bank:100},forms:{form:100}}}),
+ pmp:mkExam({id:"pmp",name:"PMP",key:"pmp-trainer.v1",sec:80,mockN:180,domains:PMP_DOMAINS,topic:PMP_TOPIC,
+  terms:GL_C.map(t=>Object.assign({},t,{c:TOVR[t.term]||TMAP[t.c]})).concat(GL_P),
+  forms:FL.map(f=>Object.assign({},f,{c:FOVR[f.n]||FMAP[f.c]})),
+  bank:(window.PBANK||[]).map((q,i)=>Object.assign({},q,{id:"p"+i})),
+  mix:{mixed:{bank:55,def:13,term:11,tf:7,match:6,form:8},defs:DEFMIX,scen:{bank:100},forms:{form:100}}})
+};
+let EX,DOMAINS,TOPIC,T2D,ALLT,TERMS,TBYID,FORMS,FQ,BANK,SEC_PER_Q,KEY,MIX,S;
 
 /* ---------- storage ---------- */
-const KEY="capm-trainer.v1";
 function fresh(){return {terms:{},items:{},topics:{},hist:[],setup:null}}
-let S=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.terms?Object.assign(fresh(),s):fresh()}catch(e){return fresh()}})();
+function loadS(key){try{const s=JSON.parse(localStorage.getItem(key));return s&&s.terms?Object.assign(fresh(),s):fresh()}catch(e){return fresh()}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function setExam(id){EX=EXAMS[id]||EXAMS.capm;
+  ({domains:DOMAINS,topic:TOPIC,T2D,ALLT,terms:TERMS,TBYID,forms:FORMS,FQ,bank:BANK,sec:SEC_PER_Q,key:KEY,mix:MIX}=EX);
+  S=loadS(KEY);try{localStorage.setItem("pm-trainer.exam",EX.id)}catch(e){}
+  document.title=EX.name+" Trainer";const b=document.getElementById("brand");if(b)b.textContent=EX.name+" Trainer";
+  document.querySelectorAll("#xsw [data-x]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.x===EX.id?"true":"false"))}
+setExam((()=>{let v="";try{v=new URLSearchParams(location.search).get("exam")||localStorage.getItem("pm-trainer.exam")||""}catch(e){}return EXAMS[v]?v:"capm"})());
 function bump(map,id,ok){const r=map[id]||(map[id]={r:0,w:0,last:0});ok?r.r++:r.w++;r.last=ok?1:0}
 
 /* ---------- helpers ---------- */
@@ -285,12 +341,13 @@ function chart(f){
   return `<div class="fig"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(f.yl||"Chart")}">${g}</svg>${leg}</div>`}
 function qtable(tb){return `<table class="qt"><thead><tr>${tb[0].map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${tb.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`}
 function mkBank(q){const y=q.y||"s";
-  const stem=esc(q.q).replace(/\n/g,"<br>")+(q.tb?qtable(q.tb):"")+(q.fig?chart(q.fig):"");
+  const cs=q.cs&&PCASES[q.cs];
+  const stem=(cs?`<div class="case"><b>Case: ${esc(cs.t)}</b>${esc(cs.s).replace(/\n/g,"<br>")}</div>`:"")+esc(q.q).replace(/\n/g,"<br>")+(q.tb?qtable(q.tb):"")+(q.fig?chart(q.fig):"");
   if(y==="o"){let p;do{p=shuf(q.o.map((_,i)=>i))}while(p.every((v,i)=>v===i));
     return {type:"order",kind:q.kd||"Put in order",c:q.c,stem,steps:q.o,init:p,k:q.k,bank:q.id}}
   if(y==="n")return {type:"num",kind:q.kd||"Calculation",c:q.c,stem,a:[].concat(q.a),tol:q.tol||0,pre:q.pre||"",u:q.u||"",x:q.x||"",k:q.k,bank:q.id};
   const n=y==="m"?q.n:1;
-  return {type:y==="m"?"multi":"single",kind:q.kd||(y==="m"?"Choose "+n:"Scenario"),n,c:q.c,stem,k:q.k,bank:q.id,
+  return {type:y==="m"?"multi":"single",kind:q.kd||(cs?"Case study":y==="m"?"Choose "+n:"Scenario"),n,c:q.c,stem,k:q.k,bank:q.id,
     opts:shuf(q.o.map((t,i)=>({t,ok:i<n?1:0,why:q.e?q.e[i]:""})))}}
 function reshuffle(it){it=JSON.parse(JSON.stringify(it));
   if(it.opts&&it.type!=="tf")it.opts=shuf(it.opts);
@@ -298,10 +355,9 @@ function reshuffle(it){it=JSON.parse(JSON.stringify(it));
   if(it.type==="match")it.choices=shuf(it.choices);
   return it}
 
-const MIX={mixed:{bank:35,def:20,term:20,tf:13,match:12,form:8},defs:{def:32,term:32,tf:18,match:18,form:12},scen:{bank:100},forms:{form:100}};
-function buildPart(topics,n,fmt,termIds){
+function buildPart(topics,n,fmt,termIds,noCases){
   let terms=termIds?TERMS.filter(t=>termIds.includes(t.id)):TERMS.filter(t=>topics.includes(t.c));
-  let bank=termIds?[]:BANK.filter(q=>topics.includes(q.c));
+  let bank=termIds?[]:BANK.filter(q=>topics.includes(q.c)&&!(noCases&&q.cs));
   let forms=termIds?[]:shuf(FQ.filter(f=>topics.includes(f.c)));
   terms=byWeak(terms,S.terms);bank=byWeak(bank,S.items);
   let ti=0,bi=0,fi=0,last="";const out=[];
@@ -324,10 +380,15 @@ function buildPart(topics,n,fmt,termIds){
   }
   return out}
 function buildMock(n){
-  const raw=DOMAINS.map(d=>n*d.w/100),cnt=raw.map(Math.floor);
-  let rem=n-cnt.reduce((a,b)=>a+b,0);
+  let pre=[];
+  if(EX.id==="pmp"&&n>=40){const want=Math.round(n*.08);
+    for(const k of shuf(Object.keys(PCASES))){if(pre.length>=want)break;pre=pre.concat(BANK.filter(q=>q.cs===k).map(mkBank))}}
+  const used={};pre.forEach(it=>{const d=T2D[it.c];used[d]=(used[d]||0)+1});
+  const left=n-pre.length,need=DOMAINS.map(d=>Math.max(0,n*d.w/100-(used[d.id]||0))),tot=need.reduce((a,b)=>a+b,0)||1;
+  const raw=need.map(v=>v*left/tot),cnt=raw.map(Math.floor);
+  let rem=left-cnt.reduce((a,b)=>a+b,0);
   raw.map((v,i)=>({i,f:v-Math.floor(v)})).sort((a,b)=>b.f-a.f).slice(0,rem).forEach(o=>cnt[o.i]++);
-  return shuf(DOMAINS.flatMap((d,i)=>buildPart(d.topics,cnt[i],"mixed")))}
+  return pre.concat(shuf(DOMAINS.flatMap((d,i)=>buildPart(d.topics,cnt[i],"mixed",null,true))))}
 
 /* ---------- grading ---------- */
 function parseNum(a){if(a==null)return null;let t=String(a).trim().replace(/[\u2212\u2013]/g,"-").replace(/[\s$%]/g,"");if(!t)return null;
@@ -407,16 +468,16 @@ function syncSetup(){
   if(a)a.textContent=`Selected: ${sel.size} topics, ${nt} terms, ${plural(nb,"scenario question")}.`}
 
 function vMock(){
-  const n=ui.mockN||150;
-  return `<h2>Mock exam</h2>
-  <p class="muted">A full-length practice run across all four domains, weighted like the real CAPM exam. You see the results at the end, as in the test centre.</p>
+  const n=ui.mockN||EX.mockN,pmp=EX.id==="pmp";
+  return `<h2>${EX.name} mock exam</h2>
+  <p class="muted">A full-length practice run across all ${DOMAINS.length} domains, weighted like the real ${EX.name} exam.${pmp?" Case-study sets come first, as on the real exam.":""} You see the results at the end, as in the test centre.</p>
   <div class="card">
    <table><tr><th>Domain</th><th>Weight</th></tr>${DOMAINS.map(d=>`<tr><td>${esc(d.name)}</td><td>${d.w}%</td></tr>`).join("")}</table>
-   <div class="field"><b>Number of questions</b><div class="row"><input type="number" id="mcnt" min="10" max="200" value="${n}"><span class="muted small">The real exam has 150 questions in 3 hours.</span></div></div>
+   <div class="field"><b>Number of questions</b><div class="row"><input type="number" id="mcnt" min="10" max="200" value="${n}"><span class="muted small">${pmp?"The real exam has 180 questions in 240 minutes.":"The real exam has 150 questions in 3 hours."}</span></div></div>
    <div class="field"><label class="row" style="gap:8px;cursor:pointer"><input type="checkbox" id="mtmr" ${ui.mockT===false?"":"checked"}> Timer: ${SEC_PER_Q} seconds per question</label></div>
    <button class="btn primary" data-act="startMock">Start mock exam</button>
   </div>
-  <div class="note small">The real exam allows a 10-minute break after question 75, and you cannot go back to the first half afterwards. Here you can move freely and flag questions to review.</div>`}
+  <div class="note small">${pmp?"The real exam has two 10-minute breaks: one after the case-study section and one about halfway through the rest. After a break you cannot go back to earlier questions.":"The real exam allows a 10-minute break after question 75, and you cannot go back to the first half afterwards."} Here you can move freely and flag questions to review.</div>`}
 
 /* ----- runner ----- */
 function vRun(){
@@ -426,7 +487,7 @@ function vRun(){
     ${Q.end?`<span class="timer${rem<60?" low":""}" id="timer">${fmtT(rem)}</span>`:`<span style="margin-left:auto"></span>`}
     <button class="btn ghost" data-act="quit">Quit</button></div>
     <div class="prog"><i style="width:${pct(i+(done?1:0),n)}%"></i></div>`;
-  if(ui.quit)h+=`<div class="confirm"><b>Quit this ${Q.cfg.kind==="mock"?"mock exam":"quiz"}?</b> Answers you have not checked will not be saved.<div class="row"><button class="btn danger" data-act="quitYes">Quit</button><button class="btn" data-act="quitNo">Keep going</button></div></div>`;
+  if(ui.quit)h+=`<div class="confirm"><b>${ui.switchTo?"Switch to "+EXAMS[ui.switchTo].name+" and quit":"Quit"} this ${Q.cfg.kind==="mock"?"mock exam":"quiz"}?</b> Answers you have not checked will not be saved.<div class="row"><button class="btn danger" data-act="quitYes">Quit</button><button class="btn" data-act="quitNo">Keep going</button></div></div>`;
   if(Q.note&&i===0)h+=`<div class="note small">${esc(Q.note)}</div>`;
   h+=`<article class="card"><div class="kind">${esc(it.kind)}</div><div class="stem">${it.stem}</div>${body(it,a,done,!done)}`;
   if(done)h+=feedback(it,a);
@@ -499,7 +560,7 @@ function vResults(){
 
 /* ----- glossary ----- */
 function vGloss(){
-  return `<h2>Glossary</h2><p class="muted">${TERMS.length} key terms and concepts and ${FORMS.length} formulas for the CAPM exam, in plain words. A tick shows terms you have answered correctly. Pick <b>Formulas only</b> to see every formula with all its forms.</p>
+  return `<h2>Glossary</h2><p class="muted">${TERMS.length} key terms and concepts and ${FORMS.length} formulas for the ${EX.name} exam, in plain words.${EX.id==="pmp"?" The glossary and formulas are shared with the CAPM section and grouped here by PMP topic, with PMP terms added.":""} A tick shows terms you have answered correctly. Pick <b>Formulas only</b> to see every formula with all its forms.</p>
   <div class="row" style="margin-bottom:14px"><input type="search" id="gq" placeholder="Search terms or definitions" value="${esc(ui.gq||"")}" style="flex:1;min-width:200px">
   <select id="gt"><option value="">All topics</option><option value="__f" ${ui.gt==="__f"?"selected":""}>Formulas only</option>${DOMAINS.map(d=>`<optgroup label="${esc(d.name)}">${d.topics.map(c=>`<option value="${c}" ${ui.gt===c?"selected":""}>${esc(TOPIC[c])}</option>`).join("")}</optgroup>`).join("")}</select></div>
   <div id="gquiz"></div><div id="glist"></div>`}
@@ -529,7 +590,7 @@ function vProg(){
   const tot=Object.values(S.topics).reduce((s,r)=>({r:s.r+r.r,w:s.w+r.w}),{r:0,w:0});
   const seen=TERMS.filter(t=>S.terms[t.id]).length,mast=TERMS.filter(t=>{const r=S.terms[t.id];return r&&r.last&&r.r>r.w}).length;
   const wk=weakTerms();
-  return `<h2>Your progress</h2>
+  return `<h2>Your ${EX.name} progress</h2>
   <div class="tiles"><div class="tile"><b>${tot.r+tot.w}</b><span>questions answered</span></div><div class="tile"><b>${pct(tot.r,tot.r+tot.w)}%</b><span>answered correctly</span></div>
    <div class="tile"><b>${seen}/${TERMS.length}</b><span>terms practised</span></div><div class="tile"><b>${mast}</b><span>terms you know well</span></div></div>
   <h3>By topic</h3>
@@ -543,17 +604,18 @@ function vProg(){
   <h3>Recent quizzes</h3>
   ${S.hist.length?`<table><tr><th>When</th><th>Type</th><th>Score</th><th>Time</th></tr>${S.hist.slice(0,10).map(h=>`<tr><td>${new Date(h.d).toLocaleString()}</td><td>${h.k==="mock"?"Mock exam":"Topic quiz"}</td><td>${h.ok}/${h.n} (${pct(h.ok,h.n)}%)</td><td>${fmtT(h.sec)}</td></tr>`).join("")}</table>`:`<p class="muted">No quizzes yet.</p>`}
   <h3>Back up or move your progress</h3>
-  <p class="muted small">Progress is saved in this browser on this device only. Save it to a file to keep a copy, or to carry it to another device, then load that file there.</p>
+  <p class="muted small">Progress is saved in this browser on this device only, and CAPM and PMP progress are kept apart. The file holds both. Save it to keep a copy, or to carry it to another device, then load that file there.</p>
   <div class="row"><button class="btn" data-act="exportP">Save progress to a file</button><button class="btn" data-act="importP">Load progress from a file</button>
    <input type="file" id="pfile" accept=".json,application/json" hidden></div>
   ${ui.imsg?`<div class="note small">${esc(ui.imsg)}</div>`:""}
-  ${ui.imp?`<div class="confirm"><b>Replace your progress on this device?</b> This device: ${ui.imp.cur} answers. File: ${ui.imp.n} answers${ui.imp.when?`, saved ${esc(ui.imp.when)}`:""}. The current progress will be lost unless you save it first.
+  ${ui.imp?`<div class="confirm"><b>Replace your progress on this device?</b> This device: ${ui.imp.cur}. File: ${ui.imp.n}${ui.imp.when?`, saved ${esc(ui.imp.when)}`:""}.${ui.imp.only?" PMP progress on this device stays as it is, because the file has CAPM progress only.":""} The progress it replaces will be lost unless you save it first.
    <div class="row"><button class="btn danger" data-act="importYes">Replace with the file</button><button class="btn" data-act="importNo">Cancel</button></div></div>`:""}
   <h3>Reset</h3>
-  ${ui.reset?`<div class="confirm"><b>Delete all your progress?</b> This cannot be undone.<div class="row"><button class="btn danger" data-act="resetYes">Delete progress</button><button class="btn" data-act="resetNo">Cancel</button></div></div>`:`<button class="btn" data-act="reset">Reset progress</button>`}`}
+  ${ui.reset?`<div class="confirm"><b>Delete all your ${EX.name} progress?</b> Your ${EX.id==="pmp"?"CAPM":"PMP"} progress stays. This cannot be undone.<div class="row"><button class="btn danger" data-act="resetYes">Delete progress</button><button class="btn" data-act="resetNo">Cancel</button></div></div>`:`<button class="btn" data-act="reset">Reset ${EX.name} progress</button>`}`}
 
 /* ----- about ----- */
 function vAbout(){
+  if(EX.id==="pmp")return vAboutPMP();
   return `<h2>About the CAPM exam</h2>
   <div class="card"><table>
    <tr><td><b>Full name</b></td><td>Certified Associate in Project Management, from PMI</td></tr>
@@ -570,33 +632,58 @@ function vAbout(){
    <li><b>Mock exam:</b> all domains, weighted like the real exam, timed, results at the end.</li>
    <li><b>Progress:</b> questions you miss come back more often, and weak terms are listed for a focused quiz.</li>
   </ul>
-  <div class="note small">This is an unofficial study aid. It is not affiliated with or endorsed by PMI, and its questions are not real exam questions. The content follows the CAPM exam content outline and PMBOK 8 concepts, including the six principles and seven performance domains. Check pmi.org for the current exam details before you book. A PMP section is planned next.</div>`}
+  <div class="note small">This is an unofficial study aid. It is not affiliated with or endorsed by PMI, and its questions are not real exam questions. The content follows the CAPM exam content outline and PMBOK 8 concepts, including the six principles and seven performance domains. Check pmi.org for the current exam details before you book. The PMP section is one click away: pick PMP at the top.</div>`}
+
+function vAboutPMP(){
+  return `<h2>About the PMP exam</h2>
+  <div class="card"><table>
+   <tr><td><b>Full name</b></td><td>Project Management Professional, from PMI</td></tr>
+   <tr><td><b>Version</b></td><td>The exam content outline in use since July 2026</td></tr>
+   <tr><td><b>Questions</b></td><td>180 (170 scored and 10 unscored pretest questions placed at random)</td></tr>
+   <tr><td><b>Time</b></td><td>240 minutes, with two 10-minute breaks: after the case-study section, and about halfway through the rest</td></tr>
+   <tr><td><b>Approaches</b></td><td>About 40% predictive and 60% agile or hybrid, mixed across all domains</td></tr>
+   <tr><td><b>Question types</b></td><td>Case or scenario sets, graphic-based, multiple choice, multiple response, matching, point and click, pull-down lists</td></tr>
+   <tr><td><b>Pace</b></td><td>About ${SEC_PER_Q} seconds per question</td></tr></table></div>
+  <h3>Exam domains</h3>
+  <table><tr><th>Domain</th><th>Weight</th><th>Topics in this trainer</th></tr>${DOMAINS.map(d=>`<tr><td><b>${esc(d.name)}</b></td><td>${d.w}%</td><td class="small">${d.topics.map(c=>esc(TOPIC[c])).join(", ")}</td></tr>`).join("")}</table>
+  <h3>How the PMP section works</h3>
+  <ul>
+   <li><b>Situations first:</b> ${BANK.length} handwritten questions, most of them "what should the project manager do" situations, plus case-study sets, charts and tables to read, multiple-response and ordering questions. Every option has an explanation.</li>
+   <li><b>Few sums:</b> the 2026 exam rarely asks you to calculate from scratch. It shows CPI, SPI, burndown or risk data and asks what it means and what to do, so most metric questions here work the same way.</li>
+   <li><b>Shared glossary:</b> the CAPM glossary and formula sheet, regrouped by PMP topic, plus PMP terms for governance, compliance, finance, closure and change.</li>
+   <li><b>Mock exam:</b> 180 questions in 240 minutes, weighted 33% People, 41% Process, 26% Business environment, with the case-study sets first.</li>
+   <li><b>Separate progress:</b> PMP results are kept apart from CAPM results.</li>
+  </ul>
+  <div class="note small">This is an unofficial study aid. It is not affiliated with or endorsed by PMI, and its questions are not real exam questions. Check pmi.org for the current exam details before you book.</div>`}
 
 /* ---------- backup ---------- */
 function answeredCount(st){return Object.values(st.topics||{}).reduce((s,r)=>s+r.r+r.w,0)}
 const nat=v=>Number.isInteger(v)&&v>=0&&v<1e7;
 function cleanRecs(src,ok){const out={};if(!src||typeof src!=="object"||Array.isArray(src))throw 0;
   for(const [k,r] of Object.entries(src)){if(!ok(k))continue;if(!r||!nat(r.r)||!nat(r.w))throw 0;out[k]={r:r.r,w:r.w,last:r.last?1:0}}return out}
+function cleanState(d,ex){
+  const st=fresh(),BIDS=new Set(ex.bank.map(q=>q.id));
+  st.terms=cleanRecs(d.terms,k=>!!ex.TBYID[k]);
+  st.items=cleanRecs(d.items,k=>BIDS.has(k));
+  st.topics=cleanRecs(d.topics,k=>!!ex.topic[k]);
+  if(!Array.isArray(d.hist))throw 0;
+  st.hist=d.hist.filter(h=>h&&nat(h.d)&&nat(h.n)&&nat(h.ok)&&nat(h.sec)).slice(0,50).map(h=>({d:h.d,k:h.k==="mock"?"mock":"quiz",n:h.n,ok:h.ok,sec:h.sec}));
+  st.setup=loadS(ex.key).setup;
+  return st}
 function parseBackup(text){
   let j;try{j=JSON.parse(text)}catch(e){return null}
   if(!j||j.app!=="capm-trainer"||!j.data)return null;
-  const d=j.data,BIDS=new Set(BANK.map(q=>q.id));
   try{
-    const st=fresh();
-    st.terms=cleanRecs(d.terms,k=>!!TBYID[k]);
-    st.items=cleanRecs(d.items,k=>BIDS.has(k));
-    st.topics=cleanRecs(d.topics,k=>!!TOPIC[k]);
-    if(!Array.isArray(d.hist))throw 0;
-    st.hist=d.hist.filter(h=>h&&nat(h.d)&&nat(h.n)&&nat(h.ok)&&nat(h.sec)).slice(0,50).map(h=>({d:h.d,k:h.k==="mock"?"mock":"quiz",n:h.n,ok:h.ok,sec:h.sec}));
-    st.setup=S.setup;
-    return {st,when:typeof j.exported==="string"&&!isNaN(Date.parse(j.exported))?new Date(j.exported).toLocaleString():""};
+    const capm=cleanState(j.data,EXAMS.capm),pmp=j.pmp?cleanState(j.pmp,EXAMS.pmp):null;
+    return {capm,pmp,when:typeof j.exported==="string"&&!isNaN(Date.parse(j.exported))?new Date(j.exported).toLocaleString():""};
   }catch(e){return null}}
+function stateOf(id){return id===EX.id?S:loadS(EXAMS[id].key)}
 function exportProgress(){
-  const blob=new Blob([JSON.stringify({app:"capm-trainer",v:1,exported:new Date().toISOString(),data:S},null,1)],{type:"application/json"});
+  const blob=new Blob([JSON.stringify({app:"capm-trainer",v:2,exported:new Date().toISOString(),data:stateOf("capm"),pmp:stateOf("pmp")},null,1)],{type:"application/json"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);
-  a.download="capm-progress-"+new Date().toISOString().slice(0,10)+".json";
+  a.download="pm-trainer-progress-"+new Date().toISOString().slice(0,10)+".json";
   document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
-  ui.imsg="Progress file saved. Look for it in your Downloads, or in the Files app on iPhone and iPad.";ui.imp=null;render()}
+  ui.imsg="Progress file saved, with both CAPM and PMP progress. Look for it in your Downloads, or in the Files app on iPhone and iPad.";ui.imp=null;render()}
 let pendingImport=null;
 
 /* ---------- events ---------- */
@@ -626,13 +713,15 @@ const A={
  flag:()=>{Q.flag[Q.idx]=!Q.flag[Q.idx];render()},
  finish:()=>{if(Q.cfg.fb==="now"&&Q.done.every(x=>x)){finish();return}ui.fin=true;render()},
  finishYes:()=>finish(),finishNo:()=>{ui.fin=false;render()},
- quit:()=>{ui.quit=true;render()},quitNo:()=>{ui.quit=false;render()},
- quitYes:()=>{if(Q.cfg.fb==="now")save();Q=null;ui={};render()},
+ quit:()=>{ui.quit=true;render()},quitNo:()=>{ui.quit=false;ui.switchTo=null;render()},
+ quitYes:()=>{if(Q.cfg.fb==="now")save();const sw=ui.switchTo;Q=null;ui={};if(sw){switchExam(sw);return}render()},
  retry:()=>{const items=R.items.filter((_,i)=>!R.ok[i]).map(reshuffle);startQuiz(Object.assign({},R.cfg,{timer:false,fb:R.cfg.kind==="mock"?"now":R.cfg.fb,kind:"quiz"}),shuf(items))},
  again:()=>{const mock=R.cfg.kind==="mock";R=null;view=mock?"mock":"quiz";render()},
  exportP:()=>exportProgress(),
  importP:()=>{const f=document.getElementById("pfile");f.value="";f.click()},
- importYes:()=>{if(pendingImport){S=pendingImport;save();pendingImport=null;ui.imp=null;ui.imsg="Progress loaded from the file.";render()}},
+ importYes:()=>{if(pendingImport){const p=pendingImport;
+   try{localStorage.setItem(EXAMS.capm.key,JSON.stringify(p.capm));if(p.pmp)localStorage.setItem(EXAMS.pmp.key,JSON.stringify(p.pmp))}catch(e){}
+   S=EX.id==="pmp"?(p.pmp||S):p.capm;save();pendingImport=null;ui.imp=null;ui.imsg="Progress loaded from the file.";render()}},
  importNo:()=>{pendingImport=null;ui.imp=null;ui.imsg="";render()},
  reset:()=>{ui.reset=true;render()},resetNo:()=>{ui.reset=false;render()},
  resetYes:()=>{S=fresh();save();ui.reset=false;render()}
@@ -640,6 +729,11 @@ const A={
 function check(){const i=Q.idx,it=Q.items[i];if(Q.done[i]||!answered(it,Q.ans[i]))return;const ok=isRight(it,Q.ans[i]);Q.done[i]=true;Q.ok[i]=ok;record(it,Q.ans[i],ok);save();render()}
 app.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b&&!b.disabled&&A[b.dataset.act])A[b.dataset.act](b,e)});
 document.getElementById("nav").addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b)A.tab(b)});
+function switchExam(id){setExam(id);Q=null;R=null;ui={};pendingImport=null;
+  try{history.replaceState(null,"",location.pathname+(EX.id==="pmp"?"?exam=pmp":""))}catch(e){}
+  render();window.scrollTo(0,0)}
+document.getElementById("xsw").addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(!b||b.dataset.x===EX.id)return;
+  if(Q){ui.quit=true;ui.switchTo=b.dataset.x;render();window.scrollTo(0,0);return}switchExam(b.dataset.x)});
 app.addEventListener("change",e=>{const t=e.target;
   if(t.name==="topic"||t.dataset.dom){if(t.dataset.dom){const d=DOMAINS.find(x=>x.id===t.dataset.dom);app.querySelectorAll('input[name=topic]').forEach(x=>{if(d.topics.includes(x.value))x.checked=t.checked})}syncSetup();return}
   if(t.dataset.chg==="mtog"){const j=+t.dataset.i,a=Q.ans[Q.idx];const k=a.indexOf(j);if(t.checked&&k<0)a.push(j);if(!t.checked&&k>=0)a.splice(k,1);render();return}
@@ -649,8 +743,9 @@ app.addEventListener("change",e=>{const t=e.target;
   if(t.id==="pfile"&&t.files&&t.files[0]){const f=t.files[0];
     if(f.size>2e6){ui.imsg="That file is too large to be a progress file.";ui.imp=null;render();return}
     f.text().then(txt=>{const p=parseBackup(txt);
-      if(!p){pendingImport=null;ui.imp=null;ui.imsg="This file isn't a CAPM Trainer progress file, so nothing was changed.";render();return}
-      pendingImport=p.st;ui.imsg="";ui.imp={cur:answeredCount(S),n:answeredCount(p.st),when:p.when};render()})
+      if(!p){pendingImport=null;ui.imp=null;ui.imsg="This file isn't a progress file from this trainer, so nothing was changed.";render();return}
+      const two=(c,m)=>`CAPM ${plural(c,"answer")}${m==null?"":`, PMP ${plural(m,"answer")}`}`;
+      pendingImport=p;ui.imsg="";ui.imp={cur:two(answeredCount(stateOf("capm")),p.pmp?answeredCount(stateOf("pmp")):null),n:two(answeredCount(p.capm),p.pmp?answeredCount(p.pmp):null),only:!p.pmp,when:p.when};render()})
      .catch(()=>{ui.imsg="The file couldn't be read, so nothing was changed.";render()})}});
 app.addEventListener("input",e=>{if(e.target.id==="gq"){ui.gq=e.target.value;renderGlist()}
   if(e.target.id==="numans"&&Q){Q.ans[Q.idx]=e.target.value;const btn=app.querySelector('[data-act=check]');if(btn)btn.disabled=!answered(Q.items[Q.idx],Q.ans[Q.idx]);

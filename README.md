@@ -1,6 +1,6 @@
-# CAPM Trainer
+# CAPM and PMP Trainer
 
-An unofficial practice site for the PMI CAPM exam. It runs entirely in the browser: no server, no sign-in, no build step.
+An unofficial practice site for the PMI CAPM and PMP exams. Pick **CAPM** or **PMP** at the top of the page. It runs entirely in the browser: no server, no sign-in, no build step.
 
 ## What it does
 
@@ -12,6 +12,15 @@ An unofficial practice site for the PMI CAPM exam. It runs entirely in the brows
 - **Formulas:** 51 formulas with all their common forms (102 in total): earned value and every EAC, ETC and TCPI variant, PERT and sigma, float and the forward and backward pass, EMV and decision trees, NPV, IRR, ROI, BCR, payback, velocity, Little's Law and more. Each one lists its symbols, how to read the result and a worked example. Pick **Formulas only** in the Glossary, or take a formula quiz. Formula questions also appear in mixed quizzes and the mock exam.
 - **Progress:** accuracy by domain and topic, terms to work on, and recent quizzes. Missed items come back more often. Progress is stored in the browser's local storage, so it stays on that device and browser only. Use **Save progress to a file** and **Load progress from a file** on the Progress page to keep a backup or move it to another device.
 
+## PMP section
+
+- **Outline:** follows the PMP exam content outline in use since July 2026: People 33 %, Process 41 %, Business Environment 26 %, 21 practice topics built from its 26 tasks.
+- **Questions:** 292 handwritten questions (People 89, Process 119, Business Environment 84), mostly situational ("what should the project manager do"), plus definitions and concepts, multiple response, ordering, a few typed calculations, and 14 questions that read earned value, burndown, burnup, flow, control or resource charts and tables. 19 of them belong to 4 case studies (fibre network, hospital app, plant upgrade, finance merger).
+- **Glossary:** the 335 CAPM terms regrouped by PMP topic, plus 143 PMP-only terms (478 in total), and the same 51 formulas.
+- **Mock exam:** 180 questions in 240 minutes (80 seconds each), weighted 33 / 41 / 26 %, case-study sets first, like the real exam.
+- **Progress:** kept separately from CAPM. One backup file now holds both; older CAPM-only backup files still load and leave PMP progress as it is.
+- The address `?exam=pmp` opens the PMP section directly.
+
 ## Files
 
 | File | Contents |
@@ -22,6 +31,9 @@ An unofficial practice site for the PMI CAPM exam. It runs entirely in the brows
 | `questions-more.js` | Calculations, chart and table questions, and more Business Analysis and Agile questions, added to the same list |
 | `questions-extra.js` | About 220 more definition and concept questions across all four domains, added to the same list |
 | `formulas.js` | The formula sheet: each formula with its forms, symbols, how to read it and an example |
+| `glossary-pmp.js` | PMP-only glossary terms: `[PMP topic, term, definition]` |
+| `pmp-people.js`, `pmp-process.js`, `pmp-business.js` | PMP questions by domain (same format as the CAPM questions, PMP topic ids such as `x_gov`) |
+| `pmp-cases.js` | PMP case studies (`PCASES`) and their questions, which carry `cs:"c1"` and so on |
 
 ## Put it on GitHub Pages
 
@@ -41,7 +53,7 @@ Each scenario question in `questions.js` looks like this:
  e:["Why it is right","Why 1 is wrong","Why 2 is wrong","Why 3 is wrong"], k:"Key idea"}
 ```
 
-- `c` is the topic id (see `TOPIC` in `index.html`).
+- `c` is the topic id (see `CAPM_TOPIC` and `PMP_TOPIC` in `index.html`).
 - For multiple response add `y:"m", n:2` and list the correct options first.
 - For ordering add `y:"o"` and list the steps in the correct order (no `e` needed).
 - For a typed number answer add `y:"n"` with `a` (the answer, or a list of accepted answers), `tol` (allowed gap), optional `pre` (like `"$"`) and `u` (unit), and `x` (the worked solution) instead of `o` and `e`.
