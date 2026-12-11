@@ -9,7 +9,7 @@ An unofficial practice site for the PMI CAPM exam. It runs entirely in the brows
 - **Scenarios:** 84 handwritten situation, calculation, multiple-response and ordering questions, with an explanation for every option.
 - **Mock exam:** all domains, weighted like the real exam (36 / 17 / 20 / 27 %), with a set number of questions, a timer, flags and a question navigator.
 - **Glossary:** 284 terms with search and a topic filter, and a one-click quiz per topic.
-- **Progress:** accuracy by domain and topic, terms to work on, and recent quizzes. Missed items come back more often. Progress is stored in the browser's local storage, so it stays on that device and browser only.
+- **Progress:** accuracy by domain and topic, terms to work on, and recent quizzes. Missed items come back more often. Progress is stored in the browser's local storage, so it stays on that device and browser only. Use **Save progress to a file** and **Load progress from a file** on the Progress page to keep a backup or move it to another device.
 
 ## Files
 

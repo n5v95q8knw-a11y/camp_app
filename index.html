@@ -432,7 +432,14 @@ function vProg(){
    <div class="row" style="margin-top:12px"><button class="btn primary" data-act="weakQuiz">Quiz these terms</button></div>`:`<p class="muted">Nothing yet. Terms you miss will show up here.</p>`}
   <h3>Recent quizzes</h3>
   ${S.hist.length?`<table><tr><th>When</th><th>Type</th><th>Score</th><th>Time</th></tr>${S.hist.slice(0,10).map(h=>`<tr><td>${new Date(h.d).toLocaleString()}</td><td>${h.k==="mock"?"Mock exam":"Topic quiz"}</td><td>${h.ok}/${h.n} (${pct(h.ok,h.n)}%)</td><td>${fmtT(h.sec)}</td></tr>`).join("")}</table>`:`<p class="muted">No quizzes yet.</p>`}
-  <h3>Reset</h3><p class="muted small">Progress is saved in this browser on this device only.</p>
+  <h3>Back up or move your progress</h3>
+  <p class="muted small">Progress is saved in this browser on this device only. Save it to a file to keep a copy, or to carry it to another device, then load that file there.</p>
+  <div class="row"><button class="btn" data-act="exportP">Save progress to a file</button><button class="btn" data-act="importP">Load progress from a file</button>
+   <input type="file" id="pfile" accept=".json,application/json" hidden></div>
+  ${ui.imsg?`<div class="note small">${esc(ui.imsg)}</div>`:""}
+  ${ui.imp?`<div class="confirm"><b>Replace your progress on this device?</b> This device: ${ui.imp.cur} answers. File: ${ui.imp.n} answers${ui.imp.when?`, saved ${esc(ui.imp.when)}`:""}. The current progress will be lost unless you save it first.
+   <div class="row"><button class="btn danger" data-act="importYes">Replace with the file</button><button class="btn" data-act="importNo">Cancel</button></div></div>`:""}
+  <h3>Reset</h3>
   ${ui.reset?`<div class="confirm"><b>Delete all your progress?</b> This cannot be undone.<div class="row"><button class="btn danger" data-act="resetYes">Delete progress</button><button class="btn" data-act="resetNo">Cancel</button></div></div>`:`<button class="btn" data-act="reset">Reset progress</button>`}`}
 
 /* ----- about ----- */
@@ -455,9 +462,36 @@ function vAbout(){
   </ul>
   <div class="note small">This is an unofficial study aid. It is not affiliated with or endorsed by PMI, and its questions are not real exam questions. The content follows the CAPM exam content outline and PMBOK 8 concepts, including the six principles and seven performance domains. Check pmi.org for the current exam details before you book. A PMP section is planned next.</div>`}
 
+/* ---------- backup ---------- */
+function answeredCount(st){return Object.values(st.topics||{}).reduce((s,r)=>s+r.r+r.w,0)}
+const nat=v=>Number.isInteger(v)&&v>=0&&v<1e7;
+function cleanRecs(src,ok){const out={};if(!src||typeof src!=="object"||Array.isArray(src))throw 0;
+  for(const [k,r] of Object.entries(src)){if(!ok(k))continue;if(!r||!nat(r.r)||!nat(r.w))throw 0;out[k]={r:r.r,w:r.w,last:r.last?1:0}}return out}
+function parseBackup(text){
+  let j;try{j=JSON.parse(text)}catch(e){return null}
+  if(!j||j.app!=="capm-trainer"||!j.data)return null;
+  const d=j.data,BIDS=new Set(BANK.map(q=>q.id));
+  try{
+    const st=fresh();
+    st.terms=cleanRecs(d.terms,k=>!!TBYID[k]);
+    st.items=cleanRecs(d.items,k=>BIDS.has(k));
+    st.topics=cleanRecs(d.topics,k=>!!TOPIC[k]);
+    if(!Array.isArray(d.hist))throw 0;
+    st.hist=d.hist.filter(h=>h&&nat(h.d)&&nat(h.n)&&nat(h.ok)&&nat(h.sec)).slice(0,50).map(h=>({d:h.d,k:h.k==="mock"?"mock":"quiz",n:h.n,ok:h.ok,sec:h.sec}));
+    st.setup=S.setup;
+    return {st,when:typeof j.exported==="string"&&!isNaN(Date.parse(j.exported))?new Date(j.exported).toLocaleString():""};
+  }catch(e){return null}}
+function exportProgress(){
+  const blob=new Blob([JSON.stringify({app:"capm-trainer",v:1,exported:new Date().toISOString(),data:S},null,1)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="capm-progress-"+new Date().toISOString().slice(0,10)+".json";
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+  ui.imsg="Progress file saved. Look for it in your Downloads, or in the Files app on iPhone and iPad.";ui.imp=null;render()}
+let pendingImport=null;
+
 /* ---------- events ---------- */
 const A={
- tab:b=>{view=b.dataset.v;ui.quit=ui.fin=ui.reset=false;if(R&&view!=="quiz"&&view!=="mock")R=null;render();window.scrollTo(0,0)},
+ tab:b=>{view=b.dataset.v;ui.quit=ui.fin=ui.reset=false;ui.imp=null;ui.imsg="";pendingImport=null;if(R&&view!=="quiz"&&view!=="mock")R=null;render();window.scrollTo(0,0)},
  selAll:()=>{app.querySelectorAll('input[name=topic]').forEach(x=>x.checked=true);syncSetup()},
  selNone:()=>{app.querySelectorAll('input[name=topic]').forEach(x=>x.checked=false);syncSetup()},
  startQuiz:()=>{const topics=selTopics(),n=Math.max(1,Math.min(200,parseInt(document.getElementById("cnt").value,10)||10));
@@ -485,6 +519,10 @@ const A={
  quitYes:()=>{if(Q.cfg.fb==="now")save();Q=null;ui={};render()},
  retry:()=>{const items=R.items.filter((_,i)=>!R.ok[i]).map(reshuffle);startQuiz(Object.assign({},R.cfg,{timer:false,fb:R.cfg.kind==="mock"?"now":R.cfg.fb,kind:"quiz"}),shuf(items))},
  again:()=>{const mock=R.cfg.kind==="mock";R=null;view=mock?"mock":"quiz";render()},
+ exportP:()=>exportProgress(),
+ importP:()=>{const f=document.getElementById("pfile");f.value="";f.click()},
+ importYes:()=>{if(pendingImport){S=pendingImport;save();pendingImport=null;ui.imp=null;ui.imsg="Progress loaded from the file.";render()}},
+ importNo:()=>{pendingImport=null;ui.imp=null;ui.imsg="";render()},
  reset:()=>{ui.reset=true;render()},resetNo:()=>{ui.reset=false;render()},
  resetYes:()=>{S=fresh();save();ui.reset=false;render()}
 };
@@ -496,7 +534,13 @@ app.addEventListener("change",e=>{const t=e.target;
   if(t.dataset.chg==="mtog"){const j=+t.dataset.i,a=Q.ans[Q.idx];const k=a.indexOf(j);if(t.checked&&k<0)a.push(j);if(!t.checked&&k>=0)a.splice(k,1);render();return}
   if(t.dataset.chg==="msel"){Q.ans[Q.idx][+t.dataset.i]=t.value;
     const btn=app.querySelector('[data-act=check]');if(btn)btn.disabled=!answered(Q.items[Q.idx],Q.ans[Q.idx]);return}
-  if(t.id==="gt"){ui.gt=t.value;renderGlist()}});
+  if(t.id==="gt"){ui.gt=t.value;renderGlist()}
+  if(t.id==="pfile"&&t.files&&t.files[0]){const f=t.files[0];
+    if(f.size>2e6){ui.imsg="That file is too large to be a progress file.";ui.imp=null;render();return}
+    f.text().then(txt=>{const p=parseBackup(txt);
+      if(!p){pendingImport=null;ui.imp=null;ui.imsg="This file isn't a CAPM Trainer progress file, so nothing was changed.";render();return}
+      pendingImport=p.st;ui.imsg="";ui.imp={cur:answeredCount(S),n:answeredCount(p.st),when:p.when};render()})
+     .catch(()=>{ui.imsg="The file couldn't be read, so nothing was changed.";render()})}});
 app.addEventListener("input",e=>{if(e.target.id==="gq"){ui.gq=e.target.value;renderGlist()}});
 document.addEventListener("keydown",e=>{
   if(!Q||ui.quit||ui.fin||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
