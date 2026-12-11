@@ -75,10 +75,11 @@ input[type=number]{width:96px}
 .tf .opt{justify-content:center;font-size:20px;font-weight:800;padding:18px}
 .fig{margin-top:12px;border:2px solid var(--line);background:var(--card);padding:8px 8px 4px}
 .fig svg{width:100%;height:auto;display:block;font-family:inherit}
-.fig .ax{fill:var(--muted);font-size:12px}
+.fig .ax{fill:var(--muted);font-size:13px}
 .fig .gl{stroke:var(--muted);stroke-opacity:.35;stroke-width:1}
 .fig .bl{stroke:var(--ink);stroke-width:1.5}
-.fig .vl{fill:var(--ink);font-size:11px;font-weight:700}
+.fig .vl{fill:var(--ink);font-size:13px;font-weight:700}
+.fig .t0{fill:var(--acc)}.fig .t1{fill:var(--ink)}.fig .t2{fill:#d6336c}.fig .t3{fill:var(--muted)}
 .fig .ln{fill:none;stroke-width:3;stroke-linejoin:round}
 .fig .s0{stroke:var(--acc);fill:var(--acc)}
 .fig .s1{stroke:var(--ink);fill:var(--ink)}
@@ -164,9 +165,9 @@ footer{max-width:920px;margin:0 auto;padding:0 18px 30px;font-size:13px;color:va
 <main id="app"></main>
 <footer>Unofficial study aid, not affiliated with or endorsed by PMI. CAPM, PMP and PMBOK are marks of the Project Management Institute. All questions and definitions are original and written for practice. Progress is saved in this browser only.</footer>
 
-<script src="glossary.js"></script>
-<script src="questions.js"></script>
-<script src="questions-more.js"></script>
+<script src="glossary.js?v=3"></script>
+<script src="questions.js?v=3"></script>
+<script src="questions-more.js?v=3"></script>
 <script>
 "use strict";
 /* ---------- data ---------- */
@@ -235,22 +236,26 @@ function chart(f){
   let lo=f.min!=null?f.min:Math.min(0,...all),hi=f.max!=null?f.max:Math.max(...all);
   const step=f.step||niceStep(hi-lo);hi=Math.ceil(hi/step-1e-9)*step;lo=Math.floor(lo/step+1e-9)*step;if(hi<=lo)hi=lo+step;
   const pw=W-L-Rr,ph=H-T-B;
-  const X=i=>bar?L+(i+.5)*pw/nx:L+(nx>1?i*pw/(nx-1):pw/2),Y=v=>T+(hi-v)*ph/(hi-lo);
+  const X=i=>L+(i+.5)*pw/nx,Y=v=>T+(hi-v)*ph/(hi-lo);
   let g="";
   for(let v=lo;v<=hi+1e-9;v+=step){const y=Y(v).toFixed(1);g+=`<line class="gl" x1="${L}" x2="${W-Rr}" y1="${y}" y2="${y}"/><text class="ax" x="${L-6}" y="${(+y+4).toFixed(1)}" text-anchor="end">${fmtN(+v.toFixed(6))}</text>`}
   g+=`<line class="bl" x1="${L}" x2="${W-Rr}" y1="${T+ph}" y2="${T+ph}"/><line class="bl" x1="${L}" x2="${L}" y1="${T}" y2="${T+ph}"/>`;
-  const lx=nx>8?11:12;
+  const lx=nx>8?12:13;
   f.x.forEach((t,i)=>{g+=`<text class="ax" x="${X(i).toFixed(1)}" y="${H-B+18}" text-anchor="middle" style="font-size:${lx}px">${esc(t)}</text>`});
   if(f.yl)g+=`<text class="ax" x="12" y="${T+ph/2}" text-anchor="middle" transform="rotate(-90 12 ${T+ph/2})">${esc(f.yl)}</text>`;
   if(bar){const ns=f.s.length,bw=pw/nx*.7/ns;
     f.s.forEach((s,k)=>s.v.forEach((v,i)=>{if(v==null)return;const x=X(i)-pw/nx*.35+k*bw,y=Y(v),y0=Y(Math.max(lo,0));
       g+=`<rect class="${SER[k%4]}" x="${x.toFixed(1)}" y="${Math.min(y,y0).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${Math.abs(y0-y).toFixed(1)}"/>`;
       if(s.lab)g+=`<text class="vl" x="${(x+bw/2-1).toFixed(1)}" y="${(y-5).toFixed(1)}" text-anchor="middle">${fmtN(v)}</text>`}))}
-  else f.s.forEach((s,k)=>{const c=SER[k%4];let seg=[],segs=[];
-    s.v.forEach((v,i)=>{if(v==null){if(seg.length)segs.push(seg);seg=[]}else seg.push([X(i),Y(v),v])});if(seg.length)segs.push(seg);
-    segs.forEach(sg=>{g+=`<polyline class="ln ${c}${s.d?" dash":""}" points="${sg.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}"/>`;
-      if(!s.d||s.lab)sg.forEach(p=>{g+=`<circle class="${c}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.5"/>`;
-        if(s.lab)g+=`<text class="vl" x="${p[0].toFixed(1)}" y="${(p[1]-8).toFixed(1)}" text-anchor="middle">${fmtN(p[2])}</text>`})})});
+  else{const labs=[];
+    f.s.forEach((s,k)=>{const c=SER[k%4];let seg=[],segs=[];
+      s.v.forEach((v,i)=>{if(v==null){if(seg.length)segs.push(seg);seg=[]}else seg.push([X(i),Y(v),v,i])});if(seg.length)segs.push(seg);
+      segs.forEach(sg=>{g+=`<polyline class="ln ${c}${s.d?" dash":""}" points="${sg.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}"/>`;
+        if(!s.d||s.lab)sg.forEach(p=>{g+=`<circle class="${c}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.5"/>`;if(s.lab)labs.push({i:p[3],x:p[0],y:p[1],v:p[2],k})})})});
+    const by={};labs.forEach(l=>(by[l.i]=by[l.i]||[]).push(l));
+    Object.values(by).forEach(arr=>{arr.sort((a,b)=>a.y-b.y);let prev=-1e9;
+      arr.forEach(l=>{let y=Math.max(l.y+4,prev+14);prev=y;
+        g+=`<text class="vl t${l.k%4}" x="${(l.x+7).toFixed(1)}" y="${y.toFixed(1)}">${fmtN(l.v)}</text>`})})}
   const leg=f.s.length>1||!bar?`<div class="leg">${f.s.map((s,k)=>`<span><i class="${SER[k%4]}${s.d?" dash":""}"></i>${esc(s.n)}</span>`).join("")}</div>`:"";
   return `<div class="fig"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(f.yl||"Chart")}">${g}</svg>${leg}</div>`}
 function qtable(tb){return `<table class="qt"><thead><tr>${tb[0].map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${tb.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`}
@@ -409,7 +414,7 @@ function vRun(){
     nav.push(`<button class="btn ghost" data-act="flag">${Q.flag[i]?"Remove flag":"Flag for review"}</button>`);
     nav.push(`<button class="btn ghost" data-act="finish">Finish now</button>`);
   }
-  h+=`<div class="nav">${nav.join("")}<span class="muted small" style="margin-left:auto">Keys: <kbd>1</kbd>–<kbd>4</kbd> to answer, <kbd>Enter</kbd> to go on</span></div>`;
+  h+=`<div class="nav">${nav.join("")}<span class="muted small" style="margin-left:auto">${it.type==="num"?"Type the answer, then <kbd>Enter</kbd>":"Keys: <kbd>1</kbd>–<kbd>4</kbd> to answer, <kbd>Enter</kbd> to go on"}</span></div>`;
   if(ui.fin){const un=Q.items.filter((x,j)=>!answered(x,Q.ans[j])&&!(now&&Q.done[j])).length;
     h+=`<div class="confirm"><b>${un?plural(un,"question")+" still unanswered.":"Finish now?"}</b> ${un?"They will count as wrong.":""}<div class="row"><button class="btn danger" data-act="finishYes">Finish</button><button class="btn" data-act="finishNo">Go back</button></div></div>`}
   if(!now){h+=`<div class="grid">${Q.items.map((x,j)=>`<button data-act="jump" data-i="${j}" class="${answered(x,Q.ans[j])?"ans":""} ${Q.flag[j]?"flag":""} ${j===i?"cur":""}" title="Question ${j+1}">${j+1}</button>`).join("")}</div>`}
