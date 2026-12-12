@@ -53,7 +53,7 @@ window.GLOSS_PMP = [
 ["x_com","Knowledge repository","A shared, searchable place where project and organizational knowledge is stored for later use."],
 
 // Development approach & integrated planning
-["x_plan","Development approach","The method used to create and evolve the product: predictive, adaptive (agile), or a hybrid of the two."],
+["x_plan","Development approach","How the product is built and grown: predictive, adaptive (agile), or a hybrid of the two."],
 ["x_plan","Suitability assessment","A review of a project's culture, team and requirements that helps decide whether a predictive, agile or hybrid approach fits best."],
 ["x_plan","Subsidiary management plan","A component of the project management plan for one area, such as scope, schedule, risk or procurement."],
 ["x_plan","Project execution strategy","The high-level choice of how the work will be done, such as in-house or outsourced, in one release or in increments."],
@@ -162,11 +162,11 @@ window.GLOSS_PMP = [
 ["x_risk","Risk breakdown structure (RBS)","A hierarchy of risk categories, such as technical, external, organizational and project management, used to help identify risks."],
 ["x_risk","Risk report","A document that summarizes overall project risk and the status of individual risks for stakeholders."],
 ["x_risk","Risk audit","A review of how effective the risk management process is."],
-["x_risk","Threat","A risk that would have a negative effect on one or more project objectives."],
-["x_risk","Opportunity","A risk that would have a positive effect on one or more project objectives."],
+["x_risk","Threat","A possible event or condition that, if it happens, would harm one or more project objectives (a negative risk)."],
+["x_risk","Opportunity","A possible event or condition that, if it happens, would help the project reach one or more of its objectives (a positive risk)."],
 ["x_risk","Emergent risk","A risk that could not be identified in advance and becomes visible only as it starts to happen."],
 ["x_risk","Risk-adjusted backlog","A backlog that includes risk-response work, ranked alongside features by value and risk."],
-["x_risk","Overall project risk","The effect of uncertainty on the project as a whole, beyond the sum of individual risks."],
+["x_risk","Overall project risk","How uncertainty affects the project as a whole; it is more than just adding up the individual risks."],
 
 // Continuous improvement & organizational change
 ["x_ci","Plan-Do-Check-Act (PDCA)","A four-step improvement cycle: plan a change, try it, check the results, and act on what was learned."],

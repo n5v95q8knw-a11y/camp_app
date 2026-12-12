@@ -116,6 +116,7 @@ input[type=number]{width:96px}
 .fb.ok{border-color:var(--acc);background:var(--acc-soft)}
 .fb.bad{background:var(--pink);color:var(--pink-ink)}
 .fb .key{margin-top:8px;font-weight:600}
+.ref{margin-top:6px;font-size:13px;color:var(--muted)}
 .nav{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;align-items:center}
 .grid{display:flex;flex-wrap:wrap;gap:4px;margin-top:16px}
 .grid button{width:36px;height:32px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-size:13px;font-weight:600}
@@ -177,17 +178,18 @@ footer{max-width:920px;margin:0 auto;padding:0 18px 30px;font-size:13px;color:va
 <main id="app"></main>
 <footer>Unofficial study aid, not affiliated with or endorsed by PMI. CAPM, PMP and PMBOK are marks of the Project Management Institute. All questions and definitions are original and written for practice. Progress is saved in this browser only.</footer>
 
-<script src="glossary.js?v=8"></script>
-<script src="questions.js?v=8"></script>
-<script src="questions-more.js?v=8"></script>
-<script src="questions-extra.js?v=8"></script>
-<script src="formulas.js?v=8"></script>
-<script src="glossary-pmp.js?v=8"></script>
-<script src="pmp-people.js?v=8"></script>
-<script src="pmp-process.js?v=8"></script>
-<script src="pmp-business.js?v=8"></script>
-<script src="pmp-cases.js?v=8"></script>
-<script src="pmbok8.js?v=8"></script>
+<script src="glossary.js?v=9"></script>
+<script src="questions.js?v=9"></script>
+<script src="questions-more.js?v=9"></script>
+<script src="questions-extra.js?v=9"></script>
+<script src="formulas.js?v=9"></script>
+<script src="glossary-pmp.js?v=9"></script>
+<script src="pmp-people.js?v=9"></script>
+<script src="pmp-process.js?v=9"></script>
+<script src="pmp-business.js?v=9"></script>
+<script src="pmp-cases.js?v=9"></script>
+<script src="pmbok8.js?v=9"></script>
+<script src="pmbok8-refs.js?v=9"></script>
 <script>
 "use strict";
 /* ---------- data ---------- */
@@ -231,6 +233,8 @@ const GL_C=(window.GLOSS||[]).map((g,i)=>({id:"t"+i,c:g[0],term:g[1],def:g[2]}))
 const GL_P=(window.GLOSS_PMP||[]).map((g,i)=>({id:"u"+i,c:g[0],term:g[1],def:g[2]}));
 const FL=(window.FORMULAS||[]).map((f,i)=>Object.assign({id:"f"+i},f));
 const PCASES=window.PCASES||{};
+const REFS=window.PMBOK8_REFS||{};
+const refHtml=(id,label)=>REFS[id]?`<div class="ref">${label?esc(label)+": ":""}${esc(REFS[id])}</div>`:"";
 const fRHS=x=>{const i=x.indexOf(" = ");return i<0?null:x.slice(i+3)};
 /* formulas that can be asked as a question: the main form has a short right-hand side with an operator */
 const isFQ=f=>{if(f.nq)return false;const r=fRHS(f.f[0][0]);return !!(r&&r.length<80&&/[\/×−+Σ√±(]/.test(r))};
@@ -299,11 +303,11 @@ function mkForm(f){
   const kinds=["which","what"];if(f.f.length>=3&&new Set(f.f.map(v=>v[1])).size===f.f.length)kinds.push("when","when");
   const kd=rnd(kinds);
   if(kd==="when"){const j=Math.random()*f.f.length|0;
-    return {type:"single",kind:"Formula",c:f.c,stem:`Which description fits this form of <b>${esc(f.n)}</b>?<q>${esc(f.f[j][0])}</q>`,terms:[],k:key,
+    return {type:"single",kind:"Formula",c:f.c,stem:`Which description fits this form of <b>${esc(f.n)}</b>?<q>${esc(f.f[j][0])}</q>`,terms:[],fid:f.id,k:key,
       opts:shuf(f.f.map((v,i)=>({t:v[1],ok:i===j?1:0,why:i===j?"Correct.":"That fits "+v[0]+"."})))}}
-  if(kd==="what")return {type:"single",kind:"Formula",c:f.c,stem:`What does this formula calculate?<q>${esc(fRHS(f.f[0][0]))}</q>`,terms:[],k:key,
+  if(kd==="what")return {type:"single",kind:"Formula",c:f.c,stem:`What does this formula calculate?<q>${esc(fRHS(f.f[0][0]))}</q>`,terms:[],fid:f.id,k:key,
       opts:shuf([{t:f.n,ok:1,why:"Correct. "+f.f[0][0]+"."}].concat(others.map(o=>({t:o.n,ok:0,why:o.f[0][0]+"."}))))};
-  return {type:"single",kind:"Formula",c:f.c,stem:`Which formula gives <b>${esc(f.n)}</b>?`,terms:[],k:key,
+  return {type:"single",kind:"Formula",c:f.c,stem:`Which formula gives <b>${esc(f.n)}</b>?`,terms:[],fid:f.id,k:key,
       opts:shuf([{t:fRHS(f.f[0][0]),ok:1,why:"Correct. "+f.f[0][0]+"."}].concat(others.map(o=>({t:fRHS(o.f[0][0]),ok:0,why:"This gives "+o.n+"."}))))}}
 function mkMatch(ts){ts=shuf(ts);
   return {type:"match",kind:"Match",c:ts[0].c,stem:"Match each definition to its term.",terms:ts.map(t=>t.id),
@@ -542,6 +546,8 @@ function feedback(it,a){
   if(it.type==="multi"&&!ok)h+=` The ${it.n} correct answers are highlighted.`;
   if(it.type==="num"){if(!ok){const v=it.a[0];h+=` The answer is ${v<0?"−":""}${esc(it.pre)}${fmtN(Math.abs(v))}${it.u?" "+esc(it.u):""}.`}if(it.x)h+=`<div class="work">${esc(it.x)}</div>`}
   if(it.k)h+=`<div class="key">Key idea: ${esc(it.k)}</div>`;
+  if(it.bank)h+=refHtml(it.bank);else if(it.fid)h+=refHtml(it.fid);
+  else if(it.terms&&it.terms.length){const many=it.terms.length>1;it.terms.forEach(id=>{const t=TBYID[id];h+=refHtml(id,many&&t?t.term:"")})}
   return h+`</div>`}
 
 /* ----- results ----- */
@@ -568,7 +574,7 @@ function vGloss(){
 function fCard(f,showTopic){
   return `<div class="gl"><b>${esc(f.n)}</b><span class="tag">Formula</span>${showTopic?` <span class="m">· ${esc(TOPIC[f.c])}</span>`:""}
     ${f.f.map(v=>`<div class="fx"><code>${esc(v[0])}</code>${v[1]?`<span>${esc(v[1])}</span>`:""}</div>`).join("")}
-    <div class="fd"><i>Symbols:</i> ${esc(f.s)}</div><div class="fd"><i>Reading the result:</i> ${esc(f.r)}</div><div class="fd"><i>Example:</i> ${esc(f.x)}</div></div>`}
+    <div class="fd"><i>Symbols:</i> ${esc(f.s)}</div><div class="fd"><i>Reading the result:</i> ${esc(f.r)}</div><div class="fd"><i>Example:</i> ${esc(f.x)}</div>${refHtml(f.id)}</div>`}
 function fMatch(f,q){return !q||[f.n,f.s,f.r,f.x].concat(f.f.flat()).join(" ").toLowerCase().includes(q)}
 function renderGlist(){
   const q=(ui.gq||"").trim().toLowerCase(),c=ui.gt||"",onlyF=c==="__f";
@@ -578,7 +584,7 @@ function renderGlist(){
   const gz=document.getElementById("gquiz");
   if(gz)gz.innerHTML=c?`<div class="row" style="margin-bottom:10px">${onlyF?"":`<button class="btn primary" data-act="quizTopic" data-c="${c}">Quiz this topic (10 questions)</button>`}${nfq?`<button class="btn${onlyF?" primary":""}" data-act="quizForms" data-c="${c}">Quiz ${onlyF?"all formulas":"this topic's formulas"} (10 questions)</button>`:""}</div>`:"";
   const term=t=>{const r=S.terms[t.id];const m=r?(r.last?"✓ ":"✗ ")+`${r.r} right, ${r.w} wrong`:"";
-    return `<div class="gl"><b>${esc(t.term)}</b>${q?` <span class="m">· ${esc(TOPIC[t.c])}</span>`:""}<div>${esc(t.def)}</div>${m?`<div class="m">${m}</div>`:""}</div>`};
+    return `<div class="gl"><b>${esc(t.term)}</b>${q?` <span class="m">· ${esc(TOPIC[t.c])}</span>`:""}<div>${esc(t.def)}</div>${refHtml(t.id)}${m?`<div class="m">${m}</div>`:""}</div>`};
   let h="";
   if(q){h=list.map(term).join("")+flist.map(f=>fCard(f,true)).join("")}
   else ALLT.forEach(tc=>{const ts=list.filter(t=>t.c===tc),fs=flist.filter(f=>f.c===tc);if(!ts.length&&!fs.length)return;

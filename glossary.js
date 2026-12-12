@@ -2,18 +2,18 @@
 // Format: [topic id, term, definition]
 window.GLOSS = [
 // Projects, programs & operations
-["proj","Project","A temporary endeavor undertaken to create a unique product, service, or result."],
+["proj","Project","A temporary effort, with a start and an end, to create a unique product, service or result."],
 ["proj","Operations","Ongoing, repetitive work that sustains the organization and keeps producing the same outputs."],
-["proj","Program","A group of related projects and other work managed in a coordinated way to obtain benefits not available from managing them separately."],
+["proj","Program","Related projects and other work run together in a coordinated way, so the organization gets benefits it would not get by running them one by one."],
 ["proj","Portfolio","A collection of projects, programs, and operations managed as a group to achieve strategic objectives."],
-["proj","Deliverable","Any unique and verifiable product, result, or capability that must be produced to complete a process, phase, or project."],
+["proj","Deliverable","A specific product, result or capability that the project must produce and that can be checked, for example a report or a working feature."],
 ["proj","Business value","The net benefit, tangible or intangible, that an organization gains from an endeavor."],
 ["proj","Benefits management plan","A document that describes how and when the benefits a project delivers will be measured and realized."],
 ["proj","Outcome","The end result or consequence that a project's outputs make possible, such as higher sales or faster service."],
 
 // Life cycles & approaches
-["life","Project life cycle","The series of phases a project passes through from its start to its completion."],
-["life","Phase gate","A review at the end of a phase where a decision is made to continue, change, or stop the project."],
+["life","Project life cycle","The sequence of phases a project goes through, from its start to its end."],
+["life","Phase gate","A checkpoint at the end of a phase where the decision makers choose to go on, change course, or stop."],
 ["life","Predictive approach","A development approach where scope, schedule, and cost are determined in detail early in the life cycle."],
 ["life","Adaptive approach","A development approach where requirements are elaborated during delivery and work is completed in short cycles with frequent feedback."],
 ["life","Iterative development","Building the product through repeated cycles that refine it based on feedback, so that full functionality emerges over time."],
@@ -25,10 +25,10 @@ window.GLOSS = [
 // Process groups, focus areas & knowledge areas
 ["pg","Initiating","The group of processes performed to define a new project or phase and obtain authorization to start it."],
 ["pg","Planning","The group of processes that establishes the scope, refines the objectives, and defines the course of action."],
-["pg","Executing","The group of processes performed to complete the work defined in the project management plan."],
+["pg","Executing","The work of carrying out what the project management plan describes: leading the team and producing the deliverables. In PMBOK 8 this is the Executing focus area."],
 ["pg","Monitoring and Controlling","The group of processes that tracks, reviews, and regulates performance, and identifies and starts needed changes."],
 ["pg","Closing","The group of processes performed to formally complete a project, phase, or contract."],
-["pg","Knowledge area","An area of project management defined by its knowledge requirements, such as scope, schedule, cost, or risk. PMBOK 6 grouped its processes into ten knowledge areas; PMBOK 8 groups them by performance domain, but the knowledge areas are still a useful way to learn the processes."],
+["pg","Knowledge area","An area of project management defined by its knowledge requirements, such as scope, schedule, cost, or risk. PMBOK 6 grouped its processes into ten knowledge areas; PMBOK 8 has no knowledge areas: it groups its 40 processes into seven performance domains (Governance, Scope, Schedule, Finance, Stakeholders, Resources, Risk). The term is still useful for reading older materials."],
 ["pg","Focus areas","The PMBOK Guide 8th edition name for the five groupings of project activity, from initiating to closing."],
 
 // PMBOK 8 principles & performance domains
@@ -53,9 +53,9 @@ window.GLOSS = [
 ["org","Organizational process assets","Plans, policies, procedures, templates, and knowledge bases that belong to the performing organization and are used by the project."],
 
 // Stakeholders & roles
-["stk","Stakeholder","An individual, group, or organization that may affect, be affected by, or see itself as affected by the project."],
-["stk","Sponsor","The person or group who provides resources and support for the project and is accountable for enabling its success."],
-["stk","Project manager","The person assigned by the performing organization to lead the team responsible for achieving the project objectives."],
+["stk","Stakeholder","Any person, group or organization that can influence the project, is influenced by it, or believes it is."],
+["stk","Sponsor","The person or group that funds and backs the project and answers for making its success possible."],
+["stk","Project manager","The person the organization appoints to lead the team that delivers the project and reaches its objectives."],
 ["stk","Functional manager","The head of a department who typically controls the people and technical resources that projects borrow."],
 ["stk","Stakeholder register","A project document that lists identified stakeholders together with their assessment and classification."],
 ["stk","Power/interest grid","A model that groups people by their authority and their concern about the outcomes, to decide how to engage each group."],
@@ -65,14 +65,14 @@ window.GLOSS = [
 
 // Charter, plans & baselines
 ["docs","Project charter","A document issued by the sponsor that formally authorizes the project and gives the project manager authority to use resources."],
-["docs","Project management plan","The document that describes how the project will be executed, monitored and controlled, and closed; it combines the subsidiary plans and baselines."],
-["docs","Baseline","The approved version of a work product, changed only through formal change control and used for comparison with actual results."],
+["docs","Project management plan","The main plan that says how the project will be run, tracked and closed; it brings together the subsidiary plans and the baselines."],
+["docs","Baseline","The approved version of a plan or work product that the team measures actual results against; it changes only through formal change control."],
 ["docs","Performance measurement baseline","The combined scope, schedule, and cost baselines used to measure and manage project performance."],
 ["docs","Assumption log","A project document that records assumptions and constraints identified throughout the project."],
 ["docs","Issue log","A project document where current problems, their owners, and their resolution status are recorded and tracked."],
 ["docs","Lessons learned register","A project document that records knowledge gained during the project so it can be used now and on future projects."],
 ["docs","Change log","A list of change requests submitted during the project, with their current status."],
-["docs","Progressive elaboration","Increasing the level of detail in a plan step by step as more information and more accurate estimates become available."],
+["docs","Progressive elaboration","Adding detail to the plan in steps, as the team learns more and its estimates get more accurate."],
 ["docs","Rolling wave planning","Planning near-term work in detail while keeping work further in the future at a higher level."],
 ["docs","Constraint","A limiting factor that affects how the project can be executed, such as a fixed budget or a hard deadline."],
 ["docs","Assumption","A factor treated as true, real, or certain for planning purposes, without proof."],
@@ -88,10 +88,10 @@ window.GLOSS = [
 ["comm","Noise","Anything that interferes with the transmission or understanding of a message, such as distance, jargon, or distraction."],
 
 // Risk
-["risk","Risk","An uncertain event or condition that, if it occurs, has a positive or negative effect on one or more project objectives."],
+["risk","Risk","Something uncertain that may or may not happen and, if it does, would help or hurt at least one project objective."],
 ["risk","Issue","A current condition or situation that is already affecting, or may affect, the project objectives."],
 ["risk","Risk register","A project document that records identified risks, their analysis, owners, and planned responses."],
-["risk","Risk appetite","The degree of uncertainty an organization or individual is willing to accept in anticipation of a reward."],
+["risk","Risk appetite","How much uncertainty an organization or a person is ready to take on in return for an expected benefit."],
 ["risk","Risk threshold","The level of exposure above which a risk is addressed and below which it may be accepted."],
 ["risk","Trigger condition","An event or situation that indicates a risk is about to occur."],
 ["risk","Residual risk","The risk that remains after the planned risk responses have been implemented."],
@@ -110,7 +110,7 @@ window.GLOSS = [
 ["risk","Monte Carlo simulation","A quantitative analysis that runs a model many times with random inputs to show the range of possible outcomes."],
 
 // Quality & problem-solving tools
-["qual","Quality","The degree to which a set of inherent characteristics fulfills requirements."],
+["qual","Quality","How well the built-in characteristics of a product or result meet the requirements."],
 ["qual","Grade","A category for deliverables that have the same functional use but different technical characteristics."],
 ["qual","Cost of quality","All costs over the life of the product spent on preventing nonconformance, appraising conformance, and failing to meet requirements."],
 ["qual","Prevention costs","Quality costs spent to stop defects from happening, such as training or better processes."],
@@ -122,11 +122,11 @@ window.GLOSS = [
 ["qual","Histogram","A bar chart that shows how often values occur within ranges, revealing the shape of a distribution."],
 ["qual","Scatter diagram","A graph that plots pairs of values of two variables to show whether they are related."],
 ["qual","Five whys","A technique of repeatedly asking why a problem happened until the underlying cause is reached."],
-["qual","Root cause analysis","A technique for finding the underlying reason that causes a variance, defect, or risk."],
+["qual","Root cause analysis","A way to dig past the symptoms and find what really causes a defect, a variance or a risk."],
 ["qual","Inspection","Examining a work product to determine whether it conforms to documented standards."],
 ["qual","Checksheet","A tally sheet used to collect data about problems as they occur."],
 ["qual","Benchmarking","Comparing practices, processes, or products with those of comparable organizations to find best practices."],
-["qual","Manage Quality","Turning the quality plan into executable activities and checking that processes are followed and effective; often called quality assurance."],
+["qual","Manage Quality Assurance","PMBOK 8 process (formerly Manage Quality): making sure project processes are followed and work well, so deliverables meet quality requirements; often called quality assurance."],
 
 // Leadership, teams & models
 ["lead","Servant leadership","A leadership style focused on serving the team: removing obstacles, supporting growth, and enabling their success."],
@@ -149,7 +149,7 @@ window.GLOSS = [
 ["est","Parametric estimating","Estimating with a statistical relationship between historical data and variables, such as cost per square meter."],
 ["est","Three-point estimating","Estimating with optimistic, most likely, and pessimistic values to account for uncertainty."],
 ["est","Beta (PERT) estimate","A weighted average of three estimates calculated as (O + 4M + P) / 6."],
-["est","Bottom-up estimating","Estimating by adding up the estimates of the lower-level components of the WBS."],
+["est","Bottom-up estimating","Estimating the whole by estimating the small pieces of the WBS first and then adding them up."],
 ["est","Rough order of magnitude estimate","An early estimate with a wide range of accuracy, often around −25% to +75%."],
 ["est","Expert judgment","Input from people with specialized knowledge or training relevant to the activity being performed."],
 ["est","Delphi technique","A method where experts answer questionnaires anonymously over several rounds until they reach consensus."],
@@ -157,14 +157,14 @@ window.GLOSS = [
 ["est","Planning poker","A consensus estimating game where team members reveal relative estimates on cards at the same time and discuss differences."],
 
 // Scope & WBS
-["scope","Project scope","The work performed to deliver a product, service, or result with the specified features and functions."],
-["scope","Product scope","The features and functions that characterize a product, service, or result."],
-["scope","Project scope statement","A description of the project scope, major deliverables, assumptions, and constraints."],
-["scope","Work breakdown structure (WBS)","A hierarchical decomposition of the total scope of work to be carried out by the project team."],
-["scope","Work package","The work defined at the lowest level of the WBS, for which cost and duration can be estimated and managed."],
+["scope","Project scope","All the work the project must do to deliver the product, service or result with the agreed features and functions."],
+["scope","Product scope","What the product, service or result will be: its features and functions."],
+["scope","Project scope statement","A document that sets out the project scope: the main deliverables, the assumptions and the constraints."],
+["scope","Work breakdown structure (WBS)","A tree that breaks all the project work into smaller and smaller parts, down to work packages the team can plan and manage."],
+["scope","Work package","The smallest unit of work in the WBS, small enough to estimate, schedule and track its cost and duration."],
 ["scope","WBS dictionary","A document that gives detailed information about each component in the WBS."],
 ["scope","Decomposition","Dividing deliverables and work into smaller, more manageable parts."],
-["scope","Scope creep","The uncontrolled expansion of scope without adjustments to time, cost, and resources."],
+["scope","Scope creep","Scope that grows without control, with no matching change to time, cost or resources."],
 ["scope","Gold plating","Adding extra features or quality that the customer did not ask for."],
 ["scope","Validate Scope","The process of formally accepting the completed project deliverables with the customer or sponsor."],
 ["scope","Control account","A management control point where scope, budget, actual cost, and schedule are integrated and compared."],
@@ -172,14 +172,14 @@ window.GLOSS = [
 
 // Schedule
 ["sched","Critical path","The longest sequence of activities in the schedule network, which determines the shortest possible project duration."],
-["sched","Total float","The amount of time an activity can be delayed without delaying the project finish date."],
-["sched","Free float","The amount of time an activity can be delayed without delaying the early start of any successor."],
-["sched","Finish-to-start","A relationship in which a successor activity cannot start until a predecessor activity has finished."],
-["sched","Start-to-start","A relationship in which a successor activity cannot start until a predecessor activity has started."],
-["sched","Finish-to-finish","A relationship in which a successor activity cannot finish until a predecessor activity has finished."],
+["sched","Total float","How long an activity can slip without moving the project end date."],
+["sched","Free float","How long an activity can slip without moving the earliest start of the activity that follows it."],
+["sched","Finish-to-start","A dependency where the next activity can start only after the earlier activity has finished; the most common type."],
+["sched","Start-to-start","A dependency where the next activity can start only after the earlier activity has started."],
+["sched","Finish-to-finish","A dependency where the next activity can finish only after the earlier activity has finished."],
 ["sched","Lead","The amount of time a successor activity can be brought forward, overlapping its predecessor."],
 ["sched","Lag","The amount of time a successor activity is delayed after its predecessor."],
-["sched","Milestone","A significant point or event in a project, with zero duration."],
+["sched","Milestone","An important point or event in the project, such as a key approval; it takes no time itself."],
 ["sched","Crashing","Shortening the schedule by adding resources to critical path activities, usually at extra cost."],
 ["sched","Fast tracking","Shortening the schedule by performing activities in parallel that were planned in sequence, which increases risk."],
 ["sched","Resource leveling","Adjusting start and finish dates to balance resource demand with supply, which can change the critical path."],
@@ -198,17 +198,17 @@ window.GLOSS = [
 ["cost","Schedule variance (SV)","The amount the project is ahead of or behind schedule in value terms, calculated as EV − PV."],
 ["cost","Cost performance index (CPI)","A measure of cost efficiency calculated as EV / AC; below 1.0 means over budget."],
 ["cost","Schedule performance index (SPI)","A measure of schedule efficiency calculated as EV / PV; below 1.0 means behind schedule."],
-["cost","Budget at completion (BAC)","The sum of all budgets established for the work to be performed."],
+["cost","Budget at completion (BAC)","The total of all the budgets set for the project work; the planned cost of the whole project."],
 ["cost","Estimate at completion (EAC)","The expected total cost of completing all the work; often BAC / CPI when current performance continues."],
-["cost","Estimate to complete (ETC)","The expected cost to finish all the remaining work, calculated as EAC − AC."],
+["cost","Estimate to complete (ETC)","How much more money the remaining work is expected to cost; usually EAC − AC."],
 ["cost","Variance at completion (VAC)","The projected budget surplus or deficit at the end, calculated as BAC − EAC."],
 ["cost","To-complete performance index (TCPI)","The cost efficiency that must be achieved on the remaining work to meet a budget goal."],
 ["cost","Cost baseline","The approved, time-phased project budget, excluding management reserve."],
 
 // Change control & procurement
-["chg","Change request","A formal proposal to modify a document, deliverable, or baseline."],
+["chg","Change request","A formal request to change a document, a deliverable or a baseline."],
 ["chg","Change control board (CCB)","A formally constituted group that reviews, evaluates, approves, delays, or rejects changes to the project."],
-["chg","Integrated change control","The process of reviewing all change requests, approving them, and managing changes to deliverables and plans."],
+["chg","Integrated change control","Reviewing all change requests, approving or rejecting them, and managing changes to deliverables and plans. In PMBOK 8 this is done in the Assess and Implement Changes process; integrated change control remains a technique."],
 ["chg","Corrective action","An activity that realigns the performance of the project work with the project plan."],
 ["chg","Preventive action","An activity that ensures future performance of the project work stays aligned with the project plan."],
 ["chg","Defect repair","An activity to modify a nonconforming product or component."],
@@ -285,12 +285,12 @@ window.GLOSS = [
 ["ba","Business case","A documented economic feasibility study that justifies undertaking a project."],
 ["ba","Needs assessment","Analysis of the current state and desired future state to define the business problem or opportunity."],
 ["ba","Gap analysis","Comparing the current state with the desired future state to identify what must change."],
-["ba","SWOT analysis","An analysis of strengths, weaknesses, opportunities, and threats."],
+["ba","SWOT analysis","A review of the strengths and weaknesses inside an organization and the opportunities and threats outside it."],
 ["ba","Feasibility study","An analysis of whether a proposed solution is practical in technical, financial, and operational terms."],
 
 // Elicitation techniques
 ["elic","Interviews","Talking directly with stakeholders, usually one at a time, to draw out requirements by asking questions."],
-["elic","Focus group","Bringing together prequalified stakeholders and subject matter experts to learn their expectations about a product."],
+["elic","Focus group","A guided discussion with selected stakeholders and subject matter experts to learn what they expect from a product."],
 ["elic","Facilitated workshop","A structured session that brings key cross-functional stakeholders together to define requirements and reconcile differences."],
 ["elic","Questionnaires and surveys","Written sets of questions used to gather information quickly from a large or widely spread audience."],
 ["elic","Observation","Watching people do their work in their own environment, also called job shadowing."],
@@ -303,14 +303,14 @@ window.GLOSS = [
 ["elic","Storyboarding","A type of prototyping that shows a sequence of images or screens to illustrate how a product will be used."],
 
 // Requirements & traceability
-["req","Requirement","A condition or capability that must be present in a product, service, or result to satisfy a business need."],
+["req","Requirement","Something a product, service or result must have or be able to do so that it meets a business need."],
 ["req","Business requirement","A high-level need of the organization, such as a business goal or opportunity the project must address."],
 ["req","Stakeholder requirement","A need of a stakeholder or stakeholder group that the solution must meet."],
 ["req","Functional requirement","A description of a behavior of the product, such as an action, process, or calculation it must perform."],
 ["req","Nonfunctional requirement","A condition or quality that makes the product effective, such as performance, security, or usability."],
 ["req","Transition requirement","A temporary capability needed to move from the current state to the future state, such as data conversion or training."],
 ["req","Requirements traceability matrix","A grid that links each requirement to its origin and tracks it through to deliverables and tests."],
-["req","Requirements management plan","The part of the project plan that describes how requirements will be analyzed, documented, and managed."],
+["req","Requirements management plan","The part of the project plan that says how the team will analyze, record and manage the requirements."],
 ["req","Use case","A description of how a user interacts with a system to achieve a goal, step by step."],
 ["req","Context diagram","A visual of the product scope showing the system and how people and other systems interact with it."],
 ["req","Process flow (swimlane) diagram","A model that shows the steps of a process and who performs each step."],
@@ -375,8 +375,8 @@ window.GLOSS = [
 ,["scrum","Product goal","The long-term objective for the product that the Scrum team plans its sprints toward."]
 ,["org","Governance","The framework of rules, roles, and decision rights that directs and oversees a project or organization."]
 ,["life","Product life cycle","The stages a product moves through from introduction to growth, maturity, and retirement; it can span many projects."]
-,["pg","Integration management","The knowledge area that pulls all parts of the project together, from the charter and plan to change control and closing."]
-,["pg","Procurement management","The knowledge area for buying goods or services from outside the team: planning purchases, choosing sellers, and managing contracts."]
+,["pg","Integration management","A PMBOK 6 knowledge area that pulls all parts of the project together, from the charter and plan to change control and closing. In PMBOK 8 this work sits in the Governance performance domain."]
+,["pg","Procurement management","A PMBOK 6 knowledge area for buying goods or services from outside the team: planning purchases, choosing sellers, and managing contracts. In PMBOK 8 this is the Plan Sourcing Strategy process (Governance domain) plus Appendix X4."]
 ,["lead","Hygiene factors","In Herzberg's theory, conditions like pay and working conditions that cause dissatisfaction when missing but do not motivate on their own."]
 ,["aplan","Relative estimating","Sizing work by comparing items to each other, for example with story points, instead of in hours."]
 ,["kan","Explicit policy","A visible, agreed rule for how work moves on the board, such as what makes an item ready to pull into the next column."]

@@ -182,9 +182,9 @@ e:["Correct. The work package is the lowest level of the WBS.","A control accoun
 k:"Break down scope until work packages can be estimated and managed."},
 
 {c:"x_scope",kd:"What next?",q:"The customer has formally accepted the deliverables from phase one. What is this an outcome of?",
-o:["Validate Scope","Control Quality","Control Scope","Close Project or Phase"],
-e:["Correct. Validate Scope gains formal acceptance of deliverables.","Control Quality checks correctness before validation.","Control Scope monitors scope and manages changes.","Closing comes after acceptance."],
-k:"Control Quality checks correctness; Validate Scope gets customer acceptance."},
+o:["Validate Scope","Manage Quality Assurance","Monitor and Control Scope","Close Project or Phase"],
+e:["Correct. Validate Scope gains formal acceptance of deliverables.","Manage Quality Assurance makes sure processes are followed well; it does not give acceptance.","Monitor and Control Scope tracks scope and verifies deliverables before validation.","Closing comes after acceptance."],
+k:"Verified deliverables come from Monitor and Control Scope; Validate Scope gets customer acceptance."},
 
 {c:"x_scope",q:"An agile team has delivered a minimum viable product, and users are giving mixed feedback. What should the team do next?",
 o:["Use the feedback to decide whether to continue, pivot or stop","Continue with the original backlog regardless of feedback","Wait for a full year of usage data before changing anything, so that the decision is well supported","Ask the sponsor to rate the product instead of users"],

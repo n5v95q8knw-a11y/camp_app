@@ -63,6 +63,10 @@ Each scenario question in `questions.js` looks like this:
 - Add new questions at the end of a file, so the progress already saved for older questions still matches.
 - Keep the options about the same length, so the correct one doesn't stand out.
 
+## PMBOK 8 references
+
+`pmbok8-refs.js` maps every question (`q#`, `p#`), glossary term (`t#`, `u#`) and formula (`f#`) to a section and printed page of the PMBOK Guide 8th edition, or says that the topic is not in PMBOK 8 and names the likely source. The trainer shows this line under each answer explanation and on glossary and formula cards. The ids come from the order of the arrays, so add new items at the end and add their references to `pmbok8-refs.js`.
+
 ## Disclaimer
 
 Unofficial study aid, not affiliated with or endorsed by PMI. CAPM, PMP and PMBOK are marks of the Project Management Institute. All questions and definitions are original and written for practice; they are not real exam questions. Check pmi.org for the current exam content outline.
