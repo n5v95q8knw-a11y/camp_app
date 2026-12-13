@@ -53,6 +53,7 @@ input[type=number]{width:96px}
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
 .chip{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--line);padding:2px 8px}
 .chip.acc{background:var(--acc-soft)}
+.both{display:inline-block;margin-left:8px;padding:1px 8px;border:2px solid var(--acc);border-radius:999px;color:var(--ink);background:var(--acc-soft);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:none;vertical-align:1px;white-space:nowrap}
 .timer{font-variant-numeric:tabular-nums;font-weight:800;margin-left:auto}
 .timer.low{color:var(--pink-ink);background:var(--pink);padding:0 6px}
 .prog{height:8px;border:2px solid var(--line);margin-bottom:18px}
@@ -191,19 +192,20 @@ footer{max-width:920px;margin:0 auto;padding:0 18px 30px;font-size:13px;color:va
 <main id="app"></main>
 <footer>Unofficial study aid, not affiliated with or endorsed by PMI. CAPM, PMP and PMBOK are marks of the Project Management Institute. All questions and definitions are original and written for practice. Progress is saved in this browser only.</footer>
 
-<script src="glossary.js?v=11"></script>
-<script src="questions.js?v=11"></script>
-<script src="questions-more.js?v=11"></script>
-<script src="questions-extra.js?v=11"></script>
-<script src="formulas.js?v=11"></script>
-<script src="glossary-pmp.js?v=11"></script>
-<script src="pmp-people.js?v=11"></script>
-<script src="pmp-process.js?v=11"></script>
-<script src="pmp-business.js?v=11"></script>
-<script src="pmp-cases.js?v=11"></script>
-<script src="pmbok8.js?v=11"></script>
-<script src="practice-visual.js?v=11"></script>
-<script src="pmbok8-refs.js?v=11"></script>
+<script src="glossary.js?v=12"></script>
+<script src="questions.js?v=12"></script>
+<script src="questions-more.js?v=12"></script>
+<script src="questions-extra.js?v=12"></script>
+<script src="formulas.js?v=12"></script>
+<script src="glossary-pmp.js?v=12"></script>
+<script src="pmp-people.js?v=12"></script>
+<script src="pmp-process.js?v=12"></script>
+<script src="pmp-business.js?v=12"></script>
+<script src="pmp-cases.js?v=12"></script>
+<script src="pmbok8.js?v=12"></script>
+<script src="practice-visual.js?v=12"></script>
+<script src="pmbok8-refs.js?v=12"></script>
+<script src="shared.js?v=12"></script>
 <script>
 "use strict";
 /* ---------- data ---------- */
@@ -288,6 +290,14 @@ const LET="ABCDEFGH";
 const pct=(a,b)=>b?Math.round(100*a/b):0;
 const fmtT=s=>{s=Math.max(0,Math.round(s));const h=s/3600|0,m=(s%3600)/60|0,x=s%60;return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0")};
 const plural=(n,w)=>n+" "+w+(n===1?"":"s");
+
+/* ---------- shared CAPM + PMP ---------- */
+const SHD=window.SHARED||{q:[],p:[],t:[],u:[]},SHX=new Set(SHD.q.concat(SHD.p,SHD.t)),SHU=new Set(SHD.u);
+const shT=id=>/^u/.test(id)?SHU.has(id):!SHX.has(id);
+const shB=id=>!SHX.has(id);
+const shItem=it=>it.bank?shB(it.bank):it.fid?true:(it.terms||[]).every(shT);
+const BOTH_TIP="This topic is tested on both the CAPM and the PMP exam";
+const bothTag=on=>on?`<span class="both" title="${BOTH_TIP}">CAPM + PMP</span>`:"";
 
 /* ---------- question generation ---------- */
 function weak(r){if(!r)return 1.5;return (r.w-r.r)*0.8+(r.last===0?1.5:0)-Math.min(r.r,5)*0.1}
@@ -434,9 +444,9 @@ function reshuffle(it){it=JSON.parse(JSON.stringify(it));
   if(it.type==="match")it.choices=shuf(it.choices);
   return it}
 
-function buildPart(topics,n,fmt,termIds,noCases){
-  let terms=termIds?TERMS.filter(t=>termIds.includes(t.id)):TERMS.filter(t=>topics.includes(t.c));
-  let bank=termIds?[]:BANK.filter(q=>topics.includes(q.c)&&!(noCases&&q.cs));
+function buildPart(topics,n,fmt,termIds,noCases,shOnly){
+  let terms=termIds?TERMS.filter(t=>termIds.includes(t.id)):TERMS.filter(t=>topics.includes(t.c)&&(!shOnly||shT(t.id)));
+  let bank=termIds?[]:BANK.filter(q=>topics.includes(q.c)&&!(noCases&&q.cs)&&(!shOnly||shB(q.id)));
   let forms=termIds?[]:shuf(FQ.filter(f=>topics.includes(f.c)));
   terms=byWeak(terms,S.terms);bank=byWeak(bank,S.items);
   let ti=0,bi=0,fi=0,last="";const out=[];
@@ -454,7 +464,7 @@ function buildPart(topics,n,fmt,termIds,noCases){
     if(type==="form"){if(fi>=forms.length){fi=0;forms=shuf(forms)}out.push(mkForm(forms[fi++]));continue}
     if(ti>=terms.length){ti=0;terms=shuf(terms)}
     const t=terms[ti++];
-    if(type==="match"){out.push(mkMatch([t].concat(shuf(TERMS.filter(x=>x.c===t.c&&x.id!==t.id)).slice(0,3))));continue}
+    if(type==="match"){out.push(mkMatch([t].concat(shuf(TERMS.filter(x=>x.c===t.c&&x.id!==t.id&&(!shOnly||shT(x.id)))).slice(0,3))));continue}
     out.push(type==="def"?mkDef(t):type==="term"?mkTerm(t):mkTF(t));
   }
   return out}
@@ -520,7 +530,7 @@ function render(){
 }
 
 function vSetup(){
-  const st=S.setup||{topics:ALLT.slice(),n:10,fmt:"mixed",fb:"now",timer:false};
+  const st=S.setup||{topics:ALLT.slice(),n:10,fmt:"mixed",fb:"now",timer:false,sh:false};
   const sel=new Set(st.topics);
   const cntT=c=>TERMS.filter(t=>t.c===c).length,cntB=c=>BANK.filter(q=>q.c===c).length;
   return `<h2>Build a short quiz</h2>
@@ -530,6 +540,7 @@ function vSetup(){
    <div class="row" style="margin-bottom:12px"><b>Topics</b><button class="btn ghost" data-act="selAll">Select all</button><button class="btn ghost" data-act="selNone">Clear all</button></div>
    ${DOMAINS.map(d=>`<fieldset><legend><label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" data-dom="${d.id}"> ${esc(d.name)}<span class="w">${d.w}% of the exam</span></label></legend>
      <div class="topics">${d.topics.map(c=>`<label><input type="checkbox" name="topic" value="${c}" ${sel.has(c)?"checked":""}><span>${esc(TOPIC[c])}<small>${cntT(c)} terms, ${plural(cntB(c),"scenario")}</small></span></label>`).join("")}</div></fieldset>`).join("")}
+   <div class="field"><label class="row" style="gap:8px;cursor:pointer"><input type="checkbox" id="shonly" ${st.sh?"checked":""}> Only questions shared by CAPM and PMP ${bothTag(1)}</label><div class="muted small">Useful if you plan to take both exams: these topics are on the CAPM and the PMP exam content outlines.</div></div>
    <div class="field"><b>Number of questions</b><div class="row"><input type="number" id="cnt" min="1" max="200" value="${st.n}"><span class="muted small" id="avail"></span></div></div>
    <div class="field"><b>Question types</b><div class="opts-inline">
      ${[["mixed","Mixed (definitions and scenarios)"],["defs","Definitions and terms only"],["scen","Scenarios only"]].map(([v,l])=>`<label><input type="radio" name="fmt" value="${v}" ${st.fmt===v?"checked":""}>${l}</label>`).join("")}</div></div>
@@ -543,8 +554,9 @@ function selTopics(){return [...app.querySelectorAll('input[name=topic]:checked'
 function syncSetup(){
   const sel=new Set(selTopics());
   app.querySelectorAll("input[data-dom]").forEach(b=>{const d=DOMAINS.find(x=>x.id===b.dataset.dom);const k=d.topics.filter(t=>sel.has(t)).length;b.checked=k===d.topics.length;b.indeterminate=k>0&&k<d.topics.length});
-  const nt=TERMS.filter(t=>sel.has(t.c)).length,nb=BANK.filter(q=>sel.has(q.c)).length,a=document.getElementById("avail");
-  if(a)a.textContent=`Selected: ${sel.size} topics, ${nt} terms, ${plural(nb,"scenario question")}.`}
+  const so=document.getElementById("shonly"),sh=!!(so&&so.checked);
+  const nt=TERMS.filter(t=>sel.has(t.c)&&(!sh||shT(t.id))).length,nb=BANK.filter(q=>sel.has(q.c)&&(!sh||shB(q.id))).length,a=document.getElementById("avail");
+  if(a)a.textContent=`Selected: ${sel.size} topics, ${nt} terms, ${plural(nb,"scenario question")}${sh?", shared with "+(EX.id==="pmp"?"CAPM":"PMP")+" only":""}.`}
 
 function vMock(){
   const n=ui.mockN||EX.mockN,pmp=EX.id==="pmp";
@@ -568,7 +580,7 @@ function vRun(){
     <div class="prog"><i style="width:${pct(i+(done?1:0),n)}%"></i></div>`;
   if(ui.quit)h+=`<div class="confirm"><b>${ui.switchTo?"Switch to "+EXAMS[ui.switchTo].name+" and quit":"Quit"} this ${Q.cfg.kind==="mock"?"mock exam":"quiz"}?</b> Answers you have not checked will not be saved.<div class="row"><button class="btn danger" data-act="quitYes">Quit</button><button class="btn" data-act="quitNo">Keep going</button></div></div>`;
   if(Q.note&&i===0)h+=`<div class="note small">${esc(Q.note)}</div>`;
-  h+=`<article class="card"><div class="kind">${esc(it.kind)}</div><div class="stem">${it.stem}</div>${body(it,a,done,!done)}`;
+  h+=`<article class="card"><div class="kind">${esc(it.kind)}${bothTag(shItem(it))}</div><div class="stem">${it.stem}</div>${body(it,a,done,!done)}`;
   if(done)h+=feedback(it,a);
   h+=`</article>`;
   const nav=[];
@@ -637,16 +649,16 @@ function vResults(){
   ${mock?`<h3>By domain</h3><table><tr><th>Domain</th><th>Score</th><th></th></tr>${DOMAINS.filter(d=>dom[d.id]).map(d=>{const t=dom[d.id];return `<tr><td>${esc(d.name)}</td><td>${t.ok}/${t.n}</td><td><div class="meter"><i style="width:${pct(t.ok,t.n)}%"></i></div></td></tr>`}).join("")}</table>`:""}
   <h3>By topic</h3><table><tr><th>Topic</th><th>Score</th><th></th></tr>${ALLT.filter(c=>by[c]).map(c=>`<tr><td>${esc(TOPIC[c])}</td><td>${by[c].ok}/${by[c].n}</td><td><div class="meter"><i style="width:${pct(by[c].ok,by[c].n)}%"></i></div></td></tr>`).join("")}</table>
   <h3>Review</h3><p class="muted small">Missed questions are listed first.</p>
-  ${order.map(i=>{const it=r.items[i],ok=r.ok[i];return `<details ${!ok&&i===order[0]?"open":""}><summary><span class="st ${ok?"ok":"bad"}">${ok?"✓":"✗"}</span><span>${i+1}. ${esc(it.kind)} · ${esc(TOPIC[it.c])}</span></summary><div class="body"><div class="stem" style="font-size:17px">${it.stem}</div>${body(it,r.ans[i],true,false)}${feedback(it,r.ans[i])}</div></details>`}).join("")}`}
+  ${order.map(i=>{const it=r.items[i],ok=r.ok[i];return `<details ${!ok&&i===order[0]?"open":""}><summary><span class="st ${ok?"ok":"bad"}">${ok?"✓":"✗"}</span><span>${i+1}. ${esc(it.kind)} · ${esc(TOPIC[it.c])}${bothTag(shItem(it))}</span></summary><div class="body"><div class="stem" style="font-size:17px">${it.stem}</div>${body(it,r.ans[i],true,false)}${feedback(it,r.ans[i])}</div></details>`}).join("")}`}
 
 /* ----- glossary ----- */
 function vGloss(){
-  return `<h2>Glossary</h2><p class="muted">${TERMS.length} key terms and concepts and ${FORMS.length} formulas for the ${EX.name} exam, in plain words.${EX.id==="pmp"?" The glossary and formulas are shared with the CAPM section and grouped here by PMP topic, with PMP terms added.":""} A tick shows terms you have answered correctly. Pick <b>Formulas only</b> to see every formula with all its forms.</p>
+  return `<h2>Glossary</h2><p class="muted">${TERMS.length} key terms and concepts and ${FORMS.length} formulas for the ${EX.name} exam, in plain words.${EX.id==="pmp"?" The glossary and formulas are shared with the CAPM section and grouped here by PMP topic, with PMP terms added.":""} A tick shows terms you have answered correctly. ${bothTag(1)} marks terms that both the CAPM and the PMP exam use. Pick <b>Formulas only</b> to see every formula with all its forms.</p>
   <div class="row" style="margin-bottom:14px"><input type="search" id="gq" placeholder="Search terms or definitions" value="${esc(ui.gq||"")}" style="flex:1;min-width:200px">
   <select id="gt"><option value="">All topics</option><option value="__f" ${ui.gt==="__f"?"selected":""}>Formulas only</option>${DOMAINS.map(d=>`<optgroup label="${esc(d.name)}">${d.topics.map(c=>`<option value="${c}" ${ui.gt===c?"selected":""}>${esc(TOPIC[c])}</option>`).join("")}</optgroup>`).join("")}</select></div>
   <div id="gquiz"></div><div id="glist"></div>`}
 function fCard(f,showTopic){
-  return `<div class="gl"><b>${esc(f.n)}</b><span class="tag">Formula</span>${showTopic?` <span class="m">· ${esc(TOPIC[f.c])}</span>`:""}
+  return `<div class="gl"><b>${esc(f.n)}</b><span class="tag">Formula</span>${bothTag(1)}${showTopic?` <span class="m">· ${esc(TOPIC[f.c])}</span>`:""}
     ${f.f.map(v=>`<div class="fx"><code>${esc(v[0])}</code>${v[1]?`<span>${esc(v[1])}</span>`:""}</div>`).join("")}
     <div class="fd"><i>Symbols:</i> ${esc(f.s)}</div><div class="fd"><i>Reading the result:</i> ${esc(f.r)}</div><div class="fd"><i>Example:</i> ${esc(f.x)}</div>${refHtml(f.id)}</div>`}
 function fMatch(f,q){return !q||[f.n,f.s,f.r,f.x].concat(f.f.flat()).join(" ").toLowerCase().includes(q)}
@@ -658,7 +670,7 @@ function renderGlist(){
   const gz=document.getElementById("gquiz");
   if(gz)gz.innerHTML=c?`<div class="row" style="margin-bottom:10px">${onlyF?"":`<button class="btn primary" data-act="quizTopic" data-c="${c}">Quiz this topic (10 questions)</button>`}${nfq?`<button class="btn${onlyF?" primary":""}" data-act="quizForms" data-c="${c}">Quiz ${onlyF?"all formulas":"this topic's formulas"} (10 questions)</button>`:""}</div>`:"";
   const term=t=>{const r=S.terms[t.id];const m=r?(r.last?"✓ ":"✗ ")+`${r.r} right, ${r.w} wrong`:"";
-    return `<div class="gl"><b>${esc(t.term)}</b>${q?` <span class="m">· ${esc(TOPIC[t.c])}</span>`:""}<div>${esc(t.def)}</div>${refHtml(t.id)}${m?`<div class="m">${m}</div>`:""}</div>`};
+    return `<div class="gl"><b>${esc(t.term)}</b>${bothTag(shT(t.id))}${q?` <span class="m">· ${esc(TOPIC[t.c])}</span>`:""}<div>${esc(t.def)}</div>${refHtml(t.id)}${m?`<div class="m">${m}</div>`:""}</div>`};
   let h="";
   if(q){h=list.map(term).join("")+flist.map(f=>fCard(f,true)).join("")}
   else ALLT.forEach(tc=>{const ts=list.filter(t=>t.c===tc),fs=flist.filter(f=>f.c===tc);if(!ts.length&&!fs.length)return;
@@ -712,6 +724,7 @@ function vAbout(){
    <li><b>Scenarios:</b> ${BANK.length} handwritten scenario, calculation, chart, table, multiple-response and ordering questions with an explanation for every option.</li>
    <li><b>Mock exam:</b> all domains, weighted like the real exam, timed, results at the end.</li>
    <li><b>Progress:</b> questions you miss come back more often, and weak terms are listed for a focused quiz.</li>
+   <li><b>${bothTag(1)} badge:</b> marks questions and terms on topics that the PMP exam also tests (${pct(BANK.filter(q=>shB(q.id)).length,BANK.length)}% of the scenarios here). Questions without it are CAPM-only, mostly business analysis: elicitation, requirement types and models such as Kano or a context diagram. To practise only shared topics, tick <b>Only questions shared by CAPM and PMP</b> in Topic quiz.</li>
   </ul>
   <div class="note small">This is an unofficial study aid. It is not affiliated with or endorsed by PMI, and its questions are not real exam questions. The content follows the CAPM exam content outline and PMBOK 8 concepts, including the six principles and seven performance domains. Check pmi.org for the current exam details before you book. The PMP section is one click away: pick PMP at the top.</div>`}
 
@@ -734,6 +747,7 @@ function vAboutPMP(){
    <li><b>Shared glossary:</b> the CAPM glossary and formula sheet, regrouped by PMP topic, plus PMP terms for governance, compliance, finance, closure and change.</li>
    <li><b>Mock exam:</b> 180 questions in 240 minutes, weighted 33% People, 41% Process, 26% Business environment, with the case-study sets first.</li>
    <li><b>Separate progress:</b> PMP results are kept apart from CAPM results.</li>
+   <li><b>${bothTag(1)} badge:</b> marks questions and terms on topics that the CAPM exam also covers (${pct(BANK.filter(q=>shB(q.id)).length,BANK.length)}% of the questions here). Questions without it are PMP-only: compliance, governance design, organizational change, the external environment, negotiation and influence, AI and sustainability. PMP still asks shared topics as harder situations. To practise only shared topics, tick <b>Only questions shared by CAPM and PMP</b> in Topic quiz.</li>
   </ul>
   <div class="note small">This is an unofficial study aid. It is not affiliated with or endorsed by PMI, and its questions are not real exam questions. Check pmi.org for the current exam details before you book.</div>`}
 
@@ -773,11 +787,12 @@ const A={
  selAll:()=>{app.querySelectorAll('input[name=topic]').forEach(x=>x.checked=true);syncSetup()},
  selNone:()=>{app.querySelectorAll('input[name=topic]').forEach(x=>x.checked=false);syncSetup()},
  startQuiz:()=>{const topics=selTopics(),n=Math.max(1,Math.min(200,parseInt(document.getElementById("cnt").value,10)||10));
-   const fmt=(app.querySelector('input[name=fmt]:checked')||{}).value||"mixed",fb=(app.querySelector('input[name=fb]:checked')||{}).value||"now",timer=document.getElementById("tmr").checked;
-   S.setup={topics,n,fmt,fb,timer};save();ui.err="";
+   const fmt=(app.querySelector('input[name=fmt]:checked')||{}).value||"mixed",fb=(app.querySelector('input[name=fb]:checked')||{}).value||"now",timer=document.getElementById("tmr").checked,sh=document.getElementById("shonly").checked;
+   S.setup={topics,n,fmt,fb,timer,sh};save();ui.err="";
    if(!topics.length){ui.err="Pick at least one topic.";render();return}
-   const items=buildPart(topics,n,fmt);
-   startQuiz({kind:"quiz",fb,timer,fmt,topics,n},items)},
+   const items=buildPart(topics,n,fmt,null,false,sh);
+   if(!items.length){ui.err="No questions match. Pick more topics or clear the shared-only box.";render();return}
+   startQuiz({kind:"quiz",fb,timer,fmt,topics,n,sh},items)},
  startMock:()=>{const n=Math.max(10,Math.min(200,parseInt(document.getElementById("mcnt").value,10)||150));ui.mockN=n;ui.mockT=document.getElementById("mtmr").checked;
    startQuiz({kind:"mock",fb:"end",timer:ui.mockT},buildMock(n))},
  quizForms:b=>{const c=b.dataset.c,tp=c==="__f"?ALLT.slice():[c];startQuiz({kind:"quiz",fb:"now",timer:false,fmt:"forms",topics:tp},buildPart(tp,Math.min(10,2*FQ.filter(f=>tp.includes(f.c)).length),"forms"))},
@@ -816,6 +831,7 @@ function switchExam(id){setExam(id);Q=null;R=null;ui={};pendingImport=null;
 document.getElementById("xsw").addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(!b||b.dataset.x===EX.id)return;
   if(Q){ui.quit=true;ui.switchTo=b.dataset.x;render();window.scrollTo(0,0);return}switchExam(b.dataset.x)});
 app.addEventListener("change",e=>{const t=e.target;
+  if(t.id==="shonly"){syncSetup();return}
   if(t.name==="topic"||t.dataset.dom){if(t.dataset.dom){const d=DOMAINS.find(x=>x.id===t.dataset.dom);app.querySelectorAll('input[name=topic]').forEach(x=>{if(d.topics.includes(x.value))x.checked=t.checked})}syncSetup();return}
   if(t.dataset.chg==="mtog"){const j=+t.dataset.i,a=Q.ans[Q.idx];const k=a.indexOf(j);if(t.checked&&k<0)a.push(j);if(!t.checked&&k>=0)a.splice(k,1);render();return}
   if(t.dataset.chg==="msel"){Q.ans[Q.idx][+t.dataset.i]=t.value;
