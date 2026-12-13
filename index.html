@@ -91,6 +91,19 @@ input[type=number]{width:96px}
 .leg i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
 .leg i.dash{border-top-style:dashed}
 .leg i.s0{border-top-color:var(--acc)}.leg i.s1{border-top-color:var(--ink)}.leg i.s2{border-top-color:#d6336c}.leg i.s3{border-top-color:var(--muted)}
+.fig .nd rect{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.fig .nd.se rect{fill:var(--soft);stroke-dasharray:5 4}
+.fig .nid{fill:var(--ink);font-size:17px;font-weight:800}
+.fig .ndur{fill:var(--muted);font-size:13px}
+.fig .ar{stroke:var(--ink);stroke-width:1.6;fill:none}
+.fig .ah{fill:var(--ink)}
+.fig .el{fill:var(--acc);font-size:12px;font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.fig .gb{fill:var(--acc)}.fig .gp{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:5 4}
+.fig .gd{fill:var(--acc);fill-opacity:.35}
+.fig .now{stroke:#d6336c;stroke-width:2.5;stroke-dasharray:6 4}
+.fig .nowt{fill:#d6336c;font-size:12px;font-weight:700}
+.fig .ql{fill:var(--muted);font-size:12px;font-style:italic}
+.fig .pt{fill:var(--acc)}
 .qt{border-collapse:collapse;margin-top:12px;font-size:15px;width:100%}
 .qt th,.qt td{border:2px solid var(--line);padding:6px 10px;text-align:left}
 .qt th{background:var(--soft);font-weight:800}
@@ -178,18 +191,19 @@ footer{max-width:920px;margin:0 auto;padding:0 18px 30px;font-size:13px;color:va
 <main id="app"></main>
 <footer>Unofficial study aid, not affiliated with or endorsed by PMI. CAPM, PMP and PMBOK are marks of the Project Management Institute. All questions and definitions are original and written for practice. Progress is saved in this browser only.</footer>
 
-<script src="glossary.js?v=10"></script>
-<script src="questions.js?v=10"></script>
-<script src="questions-more.js?v=10"></script>
-<script src="questions-extra.js?v=10"></script>
-<script src="formulas.js?v=10"></script>
-<script src="glossary-pmp.js?v=10"></script>
-<script src="pmp-people.js?v=10"></script>
-<script src="pmp-process.js?v=10"></script>
-<script src="pmp-business.js?v=10"></script>
-<script src="pmp-cases.js?v=10"></script>
-<script src="pmbok8.js?v=10"></script>
-<script src="pmbok8-refs.js?v=10"></script>
+<script src="glossary.js?v=11"></script>
+<script src="questions.js?v=11"></script>
+<script src="questions-more.js?v=11"></script>
+<script src="questions-extra.js?v=11"></script>
+<script src="formulas.js?v=11"></script>
+<script src="glossary-pmp.js?v=11"></script>
+<script src="pmp-people.js?v=11"></script>
+<script src="pmp-process.js?v=11"></script>
+<script src="pmp-business.js?v=11"></script>
+<script src="pmp-cases.js?v=11"></script>
+<script src="pmbok8.js?v=11"></script>
+<script src="practice-visual.js?v=11"></script>
+<script src="pmbok8-refs.js?v=11"></script>
 <script>
 "use strict";
 /* ---------- data ---------- */
@@ -344,10 +358,70 @@ function chart(f){
       arr.forEach((l,j)=>{g+=`<text class="vl t${l.k%4}" x="${(l.x+7).toFixed(1)}" y="${ys[j].toFixed(1)}">${fmtN(l.v)}</text>`})})}
   const leg=f.s.length>1||!bar?`<div class="leg">${f.s.map((s,k)=>`<span><i class="${SER[k%4]}${s.d?" dash":""}"></i>${esc(s.n)}</span>`).join("")}</div>`:"";
   return `<div class="fig"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(f.yl||"Chart")}">${g}</svg>${leg}</div>`}
+/* extra figure types: network diagram, Gantt chart, 2-axis grid, Pareto chart */
+function fig(f){return f.t==="net"?netFig(f):f.t==="gantt"?ganttFig(f):f.t==="grid"?gridFig(f):f.t==="pareto"?paretoFig(f):chart(f)}
+function netFig(f){
+  const CW=128,RH=82,BW=78,BH=50,P=16,nodes=f.n.map(n=>Object.assign({},n));
+  const byId={};nodes.forEach(n=>byId[n.id]=n);
+  const mc=Math.max(...nodes.map(n=>n.c)),mr=Math.max(...nodes.map(n=>n.r));
+  const W=P*2+mc*CW+BW,H=P*2+mr*RH+BH;
+  const cx=n=>P+n.c*CW,cy=n=>P+n.r*RH;
+  let g=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0L10,5L0,10z"/></marker></defs>`;
+  (f.e||[]).forEach(e=>{const a=byId[e[0]],b=byId[e[1]];
+    const x1=cx(a)+BW,y1=cy(a)+BH/2,x2=cx(b),y2=cy(b)+BH/2;
+    if(b.c<=a.c){const yb=Math.max(cy(a),cy(b))+BH+14;g+=`<path class="ar" marker-end="url(#ah)" d="M${cx(a)+BW/2},${cy(a)+BH} V${yb} H${cx(b)+BW/2} V${cy(b)+BH+2}"/>`;return}
+    const mx=(x1+x2)/2;g+=`<path class="ar" marker-end="url(#ah)" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2-2},${y2}"/>`;
+    if(e[2])g+=`<text class="el" x="${mx}" y="${(y1+y2)/2-6}" text-anchor="middle">${esc(e[2])}</text>`});
+  nodes.forEach(n=>{const se=n.d==null;
+    g+=`<g class="nd${se?" se":""}"><rect x="${cx(n)}" y="${cy(n)}" width="${BW}" height="${BH}" rx="6"/>`+
+      `<text class="nid" x="${cx(n)+BW/2}" y="${cy(n)+(se?31:22)}" text-anchor="middle">${esc(n.id)}</text>`+
+      (se?"":`<text class="ndur" x="${cx(n)+BW/2}" y="${cy(n)+40}" text-anchor="middle">${esc(String(n.d))} ${esc(f.u||"d")}</text>`)+`</g>`});
+  return `<div class="fig"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Network diagram">${g}</svg>${f.note?`<div class="leg">${esc(f.note)}</div>`:""}</div>`}
+function ganttFig(f){
+  const W=600,L=150,R=12,T=26,RH=30,nx=f.x.length,H=T+f.rows.length*RH+8,pw=W-L-R,X=v=>L+v*pw/nx;
+  let g="";
+  f.x.forEach((t,i)=>{g+=`<text class="ax" x="${X(i+.5).toFixed(1)}" y="16" text-anchor="middle" style="font-size:12px">${esc(t)}</text><line class="gl" x1="${X(i).toFixed(1)}" x2="${X(i).toFixed(1)}" y1="${T-4}" y2="${H-6}"/>`});
+  f.rows.forEach((r,j)=>{const y=T+j*RH;
+    g+=`<text class="ax" x="${L-8}" y="${y+RH/2+4}" text-anchor="end">${esc(r.n)}</text>`;
+    if(r.m!=null){const x=X(r.m),cy=y+RH/2;g+=`<path class="gb" d="M${x},${cy-9}L${x+9},${cy}L${x},${cy+9}L${x-9},${cy}z"/>`;return}
+    if(r.b)g+=`<rect class="gp" x="${X(r.b[0]).toFixed(1)}" y="${y+5}" width="${(X(r.b[1])-X(r.b[0])).toFixed(1)}" height="${RH-10}" rx="3"/>`;
+    const w=X(r.e)-X(r.s);g+=`<rect class="gd" x="${X(r.s).toFixed(1)}" y="${y+8}" width="${w.toFixed(1)}" height="${RH-16}" rx="3"/>`;
+    if(r.p)g+=`<rect class="gb" x="${X(r.s).toFixed(1)}" y="${y+8}" width="${(w*r.p).toFixed(1)}" height="${RH-16}" rx="3"/>`});
+  g+=`<line class="bl" x1="${L}" x2="${L}" y1="${T-4}" y2="${H-6}"/>`;
+  if(f.now!=null){const x=X(f.now).toFixed(1);g+=`<line class="now" x1="${x}" x2="${x}" y1="${T-6}" y2="${H-4}"/><text class="nowt" x="${(+x+4)}" y="${T-8}">${esc(f.nowl||"Today")}</text>`}
+  const leg=`<div class="leg"><span><i class="s0"></i>Done</span><span><i class="s0" style="opacity:.4"></i>Planned or remaining</span>${f.rows.some(r=>r.b)?'<span><i class="s3 dash"></i>Baseline</span>':""}${f.rows.some(r=>r.m!=null)?"<span>◆ Milestone</span>":""}</div>`;
+  return `<div class="fig"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gantt chart">${g}</svg>${leg}</div>`}
+function gridFig(f){
+  const W=600,H=360,L=48,R=14,T=14,B=44,pw=W-L-R,ph=H-T-B,lo=f.min||0,hi=f.max||10,mid=f.mid!=null?f.mid:(lo+hi)/2;
+  const X=v=>L+(v-lo)*pw/(hi-lo),Y=v=>T+(hi-v)*ph/(hi-lo);
+  let g=`<rect x="${L}" y="${T}" width="${pw}" height="${ph}" fill="none" class="bl"/>`;
+  g+=`<line class="gl" x1="${X(mid)}" x2="${X(mid)}" y1="${T}" y2="${T+ph}" style="stroke-opacity:.8;stroke-width:2"/><line class="gl" x1="${L}" x2="${L+pw}" y1="${Y(mid)}" y2="${Y(mid)}" style="stroke-opacity:.8;stroke-width:2"/>`;
+  if(f.ql){const pos=[[L+8,T+18,"start"],[L+pw-8,T+18,"end"],[L+8,T+ph-8,"start"],[L+pw-8,T+ph-8,"end"]];
+    f.ql.forEach((t,i)=>{if(t)g+=`<text class="ql" x="${pos[i][0]}" y="${pos[i][1]}" text-anchor="${pos[i][2]}">${esc(t)}</text>`})}
+  g+=`<text class="ax" x="${L+pw/2}" y="${H-12}" text-anchor="middle">${esc(f.xl)} →</text><text class="ax" x="14" y="${T+ph/2}" text-anchor="middle" transform="rotate(-90 14 ${T+ph/2})">${esc(f.yl)} →</text>`;
+  g+=`<text class="ax" x="${L}" y="${T+ph+16}" text-anchor="middle">Low</text><text class="ax" x="${L+pw}" y="${T+ph+16}" text-anchor="end">High</text>`;
+  f.pts.forEach(p=>{g+=`<circle class="pt" cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="7"/><text class="vl" x="${(X(p.x)+11).toFixed(1)}" y="${(Y(p.y)+5).toFixed(1)}">${esc(p.n)}</text>`});
+  return `<div class="fig"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(f.yl)} by ${esc(f.xl)}">${g}</svg></div>`}
+function paretoFig(f){
+  const idx=f.v.map((v,i)=>i).sort((a,b)=>f.v[b]-f.v[a]),x=idx.map(i=>f.x[i]),v=idx.map(i=>f.v[i]),tot=v.reduce((a,b)=>a+b,0);
+  let run=0;const cum=v.map(n=>Math.round((run+=n)*1000/tot)/10);
+  const W=600,H=290,L=52,R=46,T=14,B=46,pw=W-L-R,ph=H-T-B,nx=x.length,hi=Math.ceil(v[0]/(f.step||10))*(f.step||10);
+  const X=i=>L+(i+.5)*pw/nx,Y=n=>T+(hi-n)*ph/hi,Yp=p=>T+(100-p)*ph/100;
+  let g="";const st=f.step||niceStep(hi);
+  for(let n=0;n<=hi+1e-9;n+=st){g+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${Y(n)}" y2="${Y(n)}"/><text class="ax" x="${L-6}" y="${Y(n)+4}" text-anchor="end">${fmtN(n)}</text>`}
+  [0,20,40,60,80,100].forEach(p=>{g+=`<text class="ax" x="${W-R+6}" y="${Yp(p)+4}">${p}%</text>`});
+  g+=`<line class="bl" x1="${L}" x2="${W-R}" y1="${T+ph}" y2="${T+ph}"/><line class="bl" x1="${L}" x2="${L}" y1="${T}" y2="${T+ph}"/><line class="bl" x1="${W-R}" x2="${W-R}" y1="${T}" y2="${T+ph}"/>`;
+  g+=`<line class="now" x1="${L}" x2="${W-R}" y1="${Yp(80)}" y2="${Yp(80)}" style="stroke-width:1.5"/>`;
+  const bw=pw/nx*.62;
+  v.forEach((n,i)=>{g+=`<rect class="s0" x="${(X(i)-bw/2).toFixed(1)}" y="${Y(n).toFixed(1)}" width="${bw.toFixed(1)}" height="${(T+ph-Y(n)).toFixed(1)}"/><text class="vl" x="${X(i).toFixed(1)}" y="${(Y(n)-5).toFixed(1)}" text-anchor="middle">${fmtN(n)}</text><text class="ax" x="${X(i).toFixed(1)}" y="${H-B+18}" text-anchor="middle" style="font-size:12px">${esc(x[i])}</text>`});
+  g+=`<polyline class="ln s1" points="${cum.map((p,i)=>X(i).toFixed(1)+","+Yp(p).toFixed(1)).join(" ")}"/>`;
+  cum.forEach((p,i)=>{g+=`<circle class="s1" cx="${X(i).toFixed(1)}" cy="${Yp(p).toFixed(1)}" r="3.5"/>`;if(f.lab)g+=`<text class="vl t1" x="${(X(i)+6).toFixed(1)}" y="${(Yp(p)-6).toFixed(1)}">${p}%</text>`});
+  if(f.yl)g+=`<text class="ax" x="12" y="${T+ph/2}" text-anchor="middle" transform="rotate(-90 12 ${T+ph/2})">${esc(f.yl)}</text>`;
+  return `<div class="fig"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Pareto chart">${g}</svg><div class="leg"><span><i class="s0"></i>Count</span><span><i class="s1"></i>Cumulative %</span><span><i class="s2 dash"></i>80% line</span></div></div>`}
 function qtable(tb){return `<table class="qt"><thead><tr>${tb[0].map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${tb.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`}
 function mkBank(q){const y=q.y||"s";
   const cs=q.cs&&PCASES[q.cs];
-  const stem=(cs?`<div class="case"><b>Case: ${esc(cs.t)}</b>${esc(cs.s).replace(/\n/g,"<br>")}</div>`:"")+esc(q.q).replace(/\n/g,"<br>")+(q.tb?qtable(q.tb):"")+(q.fig?chart(q.fig):"");
+  const stem=(cs?`<div class="case"><b>Case: ${esc(cs.t)}</b>${esc(cs.s).replace(/\n/g,"<br>")}</div>`:"")+esc(q.q).replace(/\n/g,"<br>")+(q.tb?qtable(q.tb):"")+(q.fig?fig(q.fig):"");
   if(y==="o"){let p;do{p=shuf(q.o.map((_,i)=>i))}while(p.every((v,i)=>v===i));
     return {type:"order",kind:q.kd||"Put in order",c:q.c,stem,steps:q.o,init:p,k:q.k,bank:q.id}}
   if(y==="n")return {type:"num",kind:q.kd||"Calculation",c:q.c,stem,a:[].concat(q.a),tol:q.tol||0,pre:q.pre||"",u:q.u||"",x:q.x||"",k:q.k,bank:q.id};
