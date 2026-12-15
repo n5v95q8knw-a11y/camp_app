@@ -4,7 +4,7 @@ An unofficial practice site for the PMI CAPM and PMP exams. Pick **CAPM** or **P
 
 ## What it does
 
-- **Topic quiz:** pick any of 25 topics across the four CAPM domains, type how many questions you want, and choose the mix (definitions and scenarios, definitions only, or scenarios only). Feedback after each question or at the end, with an optional exam-pace timer (72 seconds per question).
+- **Topic quiz:** pick any of 26 topics across the four CAPM domains, type how many questions you want, and choose the mix (definitions and scenarios, definitions only, or scenarios only). Feedback after each question or at the end, with an optional exam-pace timer (72 seconds per question).
 - **Varied question shapes:** definition questions are generated from the glossary as term to definition, definition to term, fill-in-the-entry, true or false, and matching, so the answer can't be recognized by its length or look.
 - **Scenarios:** 410 handwritten questions: situations, definitions and concepts, multiple response, ordering, 33 calculations with a typed number answer (earned value, critical path, PERT, EMV, reserves, NPV, ROI, payback, velocity, Little's Law), and 14 questions that read values from a chart or a table. Every one has an explanation.
 - **Mock exam:** all domains, weighted like the real exam (36 / 17 / 20 / 27 %), with a set number of questions, a timer, flags and a question navigator.

@@ -21,6 +21,7 @@ header{border-bottom:3px solid var(--line);position:sticky;top:0;background:var(
 .tag{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:var(--pink);color:var(--pink-ink);padding:3px 8px;border:2px solid var(--line)}
 nav{max-width:920px;margin:0 auto;padding:10px 18px 0;display:flex;gap:4px;overflow-x:auto}
 nav button{background:none;border:0;border-bottom:4px solid transparent;padding:8px 12px 8px;font-weight:600;cursor:pointer;white-space:nowrap}
+iframe.sheet{width:100%;height:80vh;border:1px solid #ccd;border-radius:12px;background:#fff}
 nav button[aria-current="page"]{border-bottom-color:var(--acc);font-weight:800}
 main{max-width:920px;margin:0 auto;padding:22px 18px 80px}
 h1,h2,h3{font-weight:800;letter-spacing:-.01em;line-height:1.2}
@@ -185,6 +186,7 @@ footer{max-width:920px;margin:0 auto;padding:0 18px 30px;font-size:13px;color:va
     <button data-act="tab" data-v="quiz">Topic quiz</button>
     <button data-act="tab" data-v="mock">Mock exam</button>
     <button data-act="tab" data-v="gloss">Glossary</button>
+    <button data-act="tab" data-v="sheet" id="sheettab">Cheat sheet</button>
     <button data-act="tab" data-v="prog">Progress</button>
     <button data-act="tab" data-v="about">About</button>
   </nav>
@@ -213,16 +215,16 @@ footer{max-width:920px;margin:0 auto;padding:0 18px 30px;font-size:13px;color:va
 const CAPM_DOMAINS=[
  {id:"f",name:"Fundamentals and core concepts",w:36,topics:["proj","life","pg","prin","org","stk","docs","comm","risk","qual","lead","est"]},
  {id:"p",name:"Predictive, plan-based methods",w:17,topics:["scope","sched","cost","chg"]},
- {id:"a",name:"Agile frameworks and methods",w:20,topics:["agval","scrum","kan","aplan"]},
+ {id:"a",name:"Agile frameworks and methods",w:20,topics:["agval","scrum","kan","aplan","apg"]},
  {id:"b",name:"Business analysis frameworks",w:27,topics:["ba","elic","req","prio","acc"]}
 ];
-const CAPM_TOPIC={proj:"Projects, programs & operations",life:"Life cycles & development approaches",pg:"Focus areas (process groups) & knowledge areas",prin:"PMBOK 8 principles & domains",org:"Organizations, PMO & environment",stk:"Stakeholders & roles",docs:"Charter, plans & baselines",comm:"Communication",risk:"Risk",qual:"Quality & problem-solving tools",lead:"Leadership, teams & models",est:"Estimating & decision methods",scope:"Scope & WBS",sched:"Schedule",cost:"Cost & earned value",chg:"Change control & procurement",agval:"Agile mindset & values",scrum:"Scrum",kan:"Kanban & Lean",aplan:"Adaptive planning & metrics",ba:"Business analysis & business case",elic:"Elicitation techniques",req:"Requirements & traceability",prio:"Prioritization & roadmaps",acc:"Validation & acceptance"};
+const CAPM_TOPIC={apg:"Agile Practice Guide: theory from the book",proj:"Projects, programs & operations",life:"Life cycles & development approaches",pg:"Focus areas (process groups) & knowledge areas",prin:"PMBOK 8 principles & domains",org:"Organizations, PMO & environment",stk:"Stakeholders & roles",docs:"Charter, plans & baselines",comm:"Communication",risk:"Risk",qual:"Quality & problem-solving tools",lead:"Leadership, teams & models",est:"Estimating & decision methods",scope:"Scope & WBS",sched:"Schedule",cost:"Cost & earned value",chg:"Change control & procurement",agval:"Agile mindset & values",scrum:"Scrum",kan:"Kanban & Lean",aplan:"Adaptive planning & metrics",ba:"Business analysis & business case",elic:"Elicitation techniques",req:"Requirements & traceability",prio:"Prioritization & roadmaps",acc:"Validation & acceptance"};
 const PMP_DOMAINS=[
  {id:"pe",name:"People",w:33,topics:["x_vis","x_team","x_conf","x_stk","x_com"]},
- {id:"pr",name:"Process",w:41,topics:["x_plan","x_agile","x_scope","x_res","x_fin","x_qual","x_sch","x_stat","x_close"]},
+ {id:"pr",name:"Process",w:41,topics:["x_plan","x_agile","x_scope","x_res","x_fin","x_qual","x_sch","x_stat","x_close","x_apg"]},
  {id:"be",name:"Business environment",w:26,topics:["x_gov","x_cmp","x_chg","x_imp","x_risk","x_ci","x_ext"]}
 ];
-const PMP_TOPIC={x_vis:"Shared vision & leadership styles",x_team:"Team building, empowerment & roles",x_conf:"Conflict & ground rules",x_stk:"Stakeholder engagement & expectations",x_com:"Communication, reporting & knowledge transfer",
+const PMP_TOPIC={x_apg:"Agile Practice Guide: theory from the book",x_vis:"Shared vision & leadership styles",x_team:"Team building, empowerment & roles",x_conf:"Conflict & ground rules",x_stk:"Stakeholder engagement & expectations",x_com:"Communication, reporting & knowledge transfer",
  x_plan:"Development approach & integrated planning",x_agile:"Agile & hybrid delivery practices",x_scope:"Scope, requirements & value delivery",x_res:"Resources & procurement",x_fin:"Finance, reserves & business case",x_qual:"Quality & cost of quality",x_sch:"Schedule",x_stat:"Status, metrics & artifacts",x_close:"Closure & transition",
  x_gov:"Governance, PMO & escalation",x_cmp:"Compliance",x_chg:"Change control",x_imp:"Impediments & issues",x_risk:"Risk",x_ci:"Continuous improvement & organizational change",x_ext:"External business environment"};
 /* the shared glossary and formula sheet are regrouped by PMP topic */
@@ -522,10 +524,11 @@ setInterval(()=>{if(!Q||!Q.end)return;const el=document.getElementById("timer");
 /* ---------- views ---------- */
 function render(){
   document.querySelectorAll("#nav button").forEach(b=>b.toggleAttribute("aria-current",false));
+  const st=document.getElementById("sheettab");if(st)st.textContent=EX.name+" cheat sheet";
   const nb=document.querySelector(`#nav button[data-v="${view}"]`);if(nb)nb.setAttribute("aria-current","page");
   if(R&&(view==="quiz"||view==="mock")&&(R.cfg.kind==="mock")===(view==="mock")){app.innerHTML=vResults();return}
   if(Q&&(view==="quiz"||view==="mock")){app.innerHTML=vRun();const ni=document.getElementById("numans");if(ni&&!ni.disabled&&!(window.matchMedia&&matchMedia("(pointer:coarse)").matches))ni.focus({preventScroll:true});return}
-  app.innerHTML=view==="quiz"?vSetup():view==="mock"?vMock():view==="gloss"?vGloss():view==="prog"?vProg():vAbout();
+  app.innerHTML=view==="quiz"?vSetup():view==="mock"?vMock():view==="gloss"?vGloss():view==="sheet"?vSheet():view==="prog"?vProg():vAbout();
   if(view==="quiz")syncSetup();
   if(view==="gloss")renderGlist();
 }
@@ -652,6 +655,10 @@ function vResults(){
   <h3>Review</h3><p class="muted small">Missed questions are listed first.</p>
   ${order.map(i=>{const it=r.items[i],ok=r.ok[i];return `<details ${!ok&&i===order[0]?"open":""}><summary><span class="st ${ok?"ok":"bad"}">${ok?"✓":"✗"}</span><span>${i+1}. ${esc(it.kind)} · ${esc(TOPIC[it.c])}${bothTag(shItem(it))}</span></summary><div class="body"><div class="stem" style="font-size:17px">${it.stem}</div>${body(it,r.ans[i],true,false)}${feedback(it,r.ans[i])}</div></details>`}).join("")}`}
 
+/* ----- cheat sheet ----- */
+function vSheet(){const f=`formulas-${EX.id}.html`;
+  return `<h2>${EX.name} cheat sheet</h2><p class="muted">The key ${EX.name} formulas on one printable sheet, with how to read each result. <a href="${f}" target="_blank" rel="noopener">Open it on its own page</a> to print it in colour.</p>
+  <iframe class="sheet" src="${f}" title="${EX.name} cheat sheet"></iframe>`}
 /* ----- glossary ----- */
 function vGloss(){
   return `<h2>Glossary</h2><p class="muted">${TERMS.length} key terms and concepts and ${FORMS.length} formulas for the ${EX.name} exam, in plain words.${EX.id==="pmp"?" The glossary and formulas are shared with the CAPM section and grouped here by PMP topic, with PMP terms added.":""} A tick shows terms you have answered correctly. ${bothTag(1)} marks terms that both the CAPM and the PMP exam use. Pick <b>Formulas only</b> to see every formula with all its forms, or open the <a href="formulas-${EX.id}.html" target="_blank" rel="noopener">printable ${EX.name} formula sheet</a>.</p>

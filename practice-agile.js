@@ -353,6 +353,9 @@ const PMP=[
 
 const qs=window.QBANK, ps=window.PBANK, R=window.PMBOK8_REFS=window.PMBOK8_REFS||{};
 const q0=qs.length, p0=ps.length;
-CAPM.forEach((x,i)=>{R["q"+(q0+i)]=APG+x.r; delete x.r; qs.push(x)});
-PMP.forEach((x,i)=>{R["p"+(p0+i)]=APG+x.r; delete x.r; ps.push(x)});
+/* All items go into their own topic, "Agile Practice Guide: theory from the book"
+   (apg for CAPM, x_apg for PMP). The original topic is kept in t0. */
+const tag=(x,c)=>{x.t0=x.c;x.c=c;x.kd="Agile Practice Guide"+(x.kd?" · "+x.kd:"");delete x.r;return x};
+CAPM.forEach((x,i)=>{R["q"+(q0+i)]=APG+x.r; qs.push(tag(x,"apg"))});
+PMP.forEach((x,i)=>{R["p"+(p0+i)]=APG+x.r; ps.push(tag(x,"x_apg"))});
 })();
