@@ -4,7 +4,7 @@ An unofficial practice site for the PMI CAPM and PMP exams. Pick **CAPM** or **P
 
 ## What it does
 
-- **Topic quiz:** pick any of 26 topics across the four CAPM domains, type how many questions you want, and choose the mix (definitions and scenarios, definitions only, or scenarios only). Feedback after each question or at the end, with an optional exam-pace timer (72 seconds per question).
+- **Topic quiz:** pick any of 28 topics across the four CAPM domains, type how many questions you want, and choose the mix (definitions and scenarios, definitions only, or scenarios only). Feedback after each question or at the end, with an optional exam-pace timer (72 seconds per question).
 - **Varied question shapes:** definition questions are generated from the glossary as term to definition, definition to term, fill-in-the-entry, true or false, and matching, so the answer can't be recognized by its length or look.
 - **Scenarios:** 410 handwritten questions: situations, definitions and concepts, multiple response, ordering, 33 calculations with a typed number answer (earned value, critical path, PERT, EMV, reserves, NPV, ROI, payback, velocity, Little's Law), and 14 questions that read values from a chart or a table. Every one has an explanation.
 - **Mock exam:** all domains, weighted like the real exam (36 / 17 / 20 / 27 %), with a set number of questions, a timer, flags and a question navigator.
@@ -37,6 +37,8 @@ An unofficial practice site for the PMI CAPM and PMP exams. Pick **CAPM** or **P
 | `pmbok8.js` | PMBOK Guide 8th edition additions: terms for the seven performance domains and AI, CAPM questions on the domains, and PMP questions on governance, AI use and reading charts, tables and numbers |
 | `practice-agile.js` | Agile Practice Guide (2nd edition) questions for CAPM and PMP, each with a section and page reference that is added to the reference list |
 | `practice-ba.js` | The PMI Guide to Business Analysis (2017): questions for CAPM and PMP and new glossary terms, each with a section and page reference; also adds the book as a source for the valuation, weighted ranking and WSJF formulas |
+| `capm-scope.js` | Keeps the CAPM bank within the PMBOK 8 sections that match the PMBOK 7 chapters on the CAPM reference list: moves questions and terms on other chapters (motivation and communication models, AI) to PMP only, and adds CAPM questions where those sections had few |
+| `practice-bap.js` | Business Analysis for Practitioners: A Practice Guide (2nd edition, 2023): questions for CAPM and PMP and new glossary terms, each with a chapter, practice and page reference; the Stewardship chapter is PMP only |
 | `formulas-pmp.html`, `formulas-capm.html` | Printable formula sheets (white background, colour section headers), linked from the Glossary page |
 
 ## Put it on GitHub Pages

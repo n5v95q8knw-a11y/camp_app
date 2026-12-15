@@ -194,22 +194,24 @@ footer{max-width:920px;margin:0 auto;padding:0 18px 30px;font-size:13px;color:va
 <main id="app"></main>
 <footer>Unofficial study aid, not affiliated with or endorsed by PMI. CAPM, PMP and PMBOK are marks of the Project Management Institute. All questions and definitions are original and written for practice. Progress is saved in this browser only.</footer>
 
-<script src="glossary.js?v=14"></script>
-<script src="questions.js?v=14"></script>
-<script src="questions-more.js?v=14"></script>
-<script src="questions-extra.js?v=14"></script>
-<script src="formulas.js?v=14"></script>
-<script src="glossary-pmp.js?v=14"></script>
-<script src="pmp-people.js?v=14"></script>
-<script src="pmp-process.js?v=14"></script>
-<script src="pmp-business.js?v=14"></script>
-<script src="pmp-cases.js?v=14"></script>
-<script src="pmbok8.js?v=14"></script>
-<script src="practice-visual.js?v=14"></script>
-<script src="pmbok8-refs.js?v=14"></script>
-<script src="practice-agile.js?v=14"></script>
-<script src="practice-ba.js?v=14"></script>
-<script src="shared.js?v=14"></script>
+<script src="glossary.js?v=15"></script>
+<script src="questions.js?v=15"></script>
+<script src="questions-more.js?v=15"></script>
+<script src="questions-extra.js?v=15"></script>
+<script src="formulas.js?v=15"></script>
+<script src="glossary-pmp.js?v=15"></script>
+<script src="pmp-people.js?v=15"></script>
+<script src="pmp-process.js?v=15"></script>
+<script src="pmp-business.js?v=15"></script>
+<script src="pmp-cases.js?v=15"></script>
+<script src="pmbok8.js?v=15"></script>
+<script src="practice-visual.js?v=15"></script>
+<script src="pmbok8-refs.js?v=15"></script>
+<script src="practice-agile.js?v=15"></script>
+<script src="practice-ba.js?v=15"></script>
+<script src="capm-scope.js?v=15"></script>
+<script src="practice-bap.js?v=15"></script>
+<script src="shared.js?v=15"></script>
 <script>
 "use strict";
 /* ---------- data ---------- */
@@ -217,19 +219,19 @@ const CAPM_DOMAINS=[
  {id:"f",name:"Fundamentals and core concepts",w:36,topics:["proj","life","pg","prin","org","stk","docs","comm","risk","qual","lead","est"]},
  {id:"p",name:"Predictive, plan-based methods",w:17,topics:["scope","sched","cost","chg"]},
  {id:"a",name:"Agile frameworks and methods",w:20,topics:["agval","scrum","kan","aplan","apg"]},
- {id:"b",name:"Business analysis frameworks",w:27,topics:["ba","elic","req","prio","acc","gba"]}
+ {id:"b",name:"Business analysis frameworks",w:27,topics:["ba","elic","req","prio","acc","gba","bap"]}
 ];
-const CAPM_TOPIC={apg:"Agile Practice Guide: theory from the book",gba:"PMI Guide to Business Analysis: theory from the book",proj:"Projects, programs & operations",life:"Life cycles & development approaches",pg:"Focus areas (process groups) & knowledge areas",prin:"PMBOK 8 principles & domains",org:"Organizations, PMO & environment",stk:"Stakeholders & roles",docs:"Charter, plans & baselines",comm:"Communication",risk:"Risk",qual:"Quality & problem-solving tools",lead:"Leadership, teams & models",est:"Estimating & decision methods",scope:"Scope & WBS",sched:"Schedule",cost:"Cost & earned value",chg:"Change control & procurement",agval:"Agile mindset & values",scrum:"Scrum",kan:"Kanban & Lean",aplan:"Adaptive planning & metrics",ba:"Business analysis & business case",elic:"Elicitation techniques",req:"Requirements & traceability",prio:"Prioritization & roadmaps",acc:"Validation & acceptance"};
+const CAPM_TOPIC={apg:"Agile Practice Guide: theory from the book",gba:"PMI Guide to Business Analysis: theory from the book",bap:"Business Analysis for Practitioners: theory from the book",proj:"Projects, programs & operations",life:"Life cycles & development approaches",pg:"Focus areas (process groups) & knowledge areas",prin:"PMBOK 8 principles & domains",org:"Organizations, PMO & environment",stk:"Stakeholders & roles",docs:"Charter, plans & baselines",comm:"Communication",risk:"Risk",qual:"Quality & problem-solving tools",lead:"Leadership, teams & models",est:"Estimating & decision methods",scope:"Scope & WBS",sched:"Schedule",cost:"Cost & earned value",chg:"Change control & procurement",agval:"Agile mindset & values",scrum:"Scrum",kan:"Kanban & Lean",aplan:"Adaptive planning & metrics",ba:"Business analysis & business case",elic:"Elicitation techniques",req:"Requirements & traceability",prio:"Prioritization & roadmaps",acc:"Validation & acceptance"};
 const PMP_DOMAINS=[
  {id:"pe",name:"People",w:33,topics:["x_vis","x_team","x_conf","x_stk","x_com"]},
- {id:"pr",name:"Process",w:41,topics:["x_plan","x_agile","x_scope","x_res","x_fin","x_qual","x_sch","x_stat","x_close","x_apg","x_gba"]},
+ {id:"pr",name:"Process",w:41,topics:["x_plan","x_agile","x_scope","x_res","x_fin","x_qual","x_sch","x_stat","x_close","x_apg","x_gba","x_bap"]},
  {id:"be",name:"Business environment",w:26,topics:["x_gov","x_cmp","x_chg","x_imp","x_risk","x_ci","x_ext"]}
 ];
-const PMP_TOPIC={x_apg:"Agile Practice Guide: theory from the book",x_gba:"PMI Guide to Business Analysis: theory from the book",x_vis:"Shared vision & leadership styles",x_team:"Team building, empowerment & roles",x_conf:"Conflict & ground rules",x_stk:"Stakeholder engagement & expectations",x_com:"Communication, reporting & knowledge transfer",
+const PMP_TOPIC={x_apg:"Agile Practice Guide: theory from the book",x_gba:"PMI Guide to Business Analysis: theory from the book",x_bap:"Business Analysis for Practitioners: theory from the book",x_vis:"Shared vision & leadership styles",x_team:"Team building, empowerment & roles",x_conf:"Conflict & ground rules",x_stk:"Stakeholder engagement & expectations",x_com:"Communication, reporting & knowledge transfer",
  x_plan:"Development approach & integrated planning",x_agile:"Agile & hybrid delivery practices",x_scope:"Scope, requirements & value delivery",x_res:"Resources & procurement",x_fin:"Finance, reserves & business case",x_qual:"Quality & cost of quality",x_sch:"Schedule",x_stat:"Status, metrics & artifacts",x_close:"Closure & transition",
  x_gov:"Governance, PMO & escalation",x_cmp:"Compliance",x_chg:"Change control",x_imp:"Impediments & issues",x_risk:"Risk",x_ci:"Continuous improvement & organizational change",x_ext:"External business environment"};
 /* the shared glossary and formula sheet are regrouped by PMP topic */
-const TMAP={proj:"x_gov",life:"x_plan",pg:"x_plan",prin:"x_plan",org:"x_gov",stk:"x_stk",docs:"x_plan",comm:"x_com",risk:"x_risk",qual:"x_qual",lead:"x_team",est:"x_plan",scope:"x_scope",sched:"x_sch",cost:"x_fin",chg:"x_chg",agval:"x_agile",scrum:"x_agile",kan:"x_agile",aplan:"x_agile",ba:"x_scope",elic:"x_scope",req:"x_scope",prio:"x_scope",acc:"x_close",gba:"x_gba"};
+const TMAP={proj:"x_gov",life:"x_plan",pg:"x_plan",prin:"x_plan",org:"x_gov",stk:"x_stk",docs:"x_plan",comm:"x_com",risk:"x_risk",qual:"x_qual",lead:"x_team",est:"x_plan",scope:"x_scope",sched:"x_sch",cost:"x_fin",chg:"x_chg",agval:"x_agile",scrum:"x_agile",kan:"x_agile",aplan:"x_agile",ba:"x_scope",elic:"x_scope",req:"x_scope",prio:"x_scope",acc:"x_close",gba:"x_gba",bap:"x_bap"};
 const TOVR={};[
  ["x_scope","Business value|Outcome|Benefits management plan"],
  ["x_vis","Principle: Be an accountable leader|Servant leadership|Situational leadership|Emotional intelligence"],
@@ -250,6 +252,8 @@ const TOVR={};[
 const FMAP=Object.assign({},TMAP,{chg:"x_res",ba:"x_fin"});
 const FOVR={"Schedule variance (SV)":"x_sch","Schedule performance index (SPI)":"x_sch"};
 const GL_C=(window.GLOSS||[]).map((g,i)=>({id:"t"+i,c:g[0],term:g[1],def:g[2]}));
+/* items moved from CAPM to PMP only (see capm-scope.js) */
+const PMPO=window.PMP_ONLY||{q:[],t:[]},MVQ=new Set(PMPO.q.map(i=>"q"+i)),MVT=new Set(PMPO.t.map(i=>"t"+i));
 const GL_P=(window.GLOSS_PMP||[]).map((g,i)=>({id:"u"+i,c:g[0],term:g[1],def:g[2]}));
 const FL=(window.FORMULAS||[]).map((f,i)=>Object.assign({id:"f"+i},f));
 const PCASES=window.PCASES||{};
@@ -262,13 +266,14 @@ const DEFMIX={def:32,term:32,tf:18,match:18,form:12};
 function mkExam(o){const T2D={};o.domains.forEach(d=>d.topics.forEach(t=>T2D[t]=d.id));const TBYID={};o.terms.forEach(t=>TBYID[t.id]=t);
   return Object.assign(o,{T2D,ALLT:o.domains.flatMap(d=>d.topics),TBYID,FQ:o.forms.filter(isFQ)})}
 const EXAMS={
- capm:mkExam({id:"capm",name:"CAPM",key:"capm-trainer.v1",sec:72,mockN:150,domains:CAPM_DOMAINS,topic:CAPM_TOPIC,terms:GL_C,forms:FL,
-  bank:(window.QBANK||[]).map((q,i)=>Object.assign({},q,{id:"q"+i})),
+ capm:mkExam({id:"capm",name:"CAPM",key:"capm-trainer.v1",sec:72,mockN:150,domains:CAPM_DOMAINS,topic:CAPM_TOPIC,terms:GL_C.filter(t=>!MVT.has(t.id)),forms:FL,
+  bank:(window.QBANK||[]).map((q,i)=>Object.assign({},q,{id:"q"+i})).filter(q=>!MVQ.has(q.id)),
   mix:{mixed:{bank:35,def:20,term:20,tf:13,match:12,form:8},defs:DEFMIX,scen:{bank:100},forms:{form:100}}}),
  pmp:mkExam({id:"pmp",name:"PMP",key:"pmp-trainer.v1",sec:80,mockN:180,domains:PMP_DOMAINS,topic:PMP_TOPIC,
   terms:GL_C.map(t=>Object.assign({},t,{c:TOVR[t.term]||TMAP[t.c]})).concat(GL_P),
   forms:FL.map(f=>Object.assign({},f,{c:FOVR[f.n]||FMAP[f.c]})),
-  bank:(window.PBANK||[]).map((q,i)=>Object.assign({},q,{id:"p"+i})),
+  bank:(window.PBANK||[]).map((q,i)=>Object.assign({},q,{id:"p"+i}))
+   .concat((window.QBANK||[]).map((q,i)=>Object.assign({},q,{id:"q"+i,c:TMAP[q.c]||q.c})).filter(q=>MVQ.has(q.id))),
   mix:{mixed:{bank:55,def:13,term:11,tf:7,match:6,form:8},defs:DEFMIX,scen:{bank:100},forms:{form:100}}})
 };
 let EX,DOMAINS,TOPIC,T2D,ALLT,TERMS,TBYID,FORMS,FQ,BANK,SEC_PER_Q,KEY,MIX,S;
