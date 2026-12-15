@@ -36,6 +36,7 @@ An unofficial practice site for the PMI CAPM and PMP exams. Pick **CAPM** or **P
 | `pmp-cases.js` | PMP case studies (`PCASES`) and their questions, which carry `cs:"c1"` and so on |
 | `pmbok8.js` | PMBOK Guide 8th edition additions: terms for the seven performance domains and AI, CAPM questions on the domains, and PMP questions on governance, AI use and reading charts, tables and numbers |
 | `practice-agile.js` | Agile Practice Guide (2nd edition) questions for CAPM and PMP, each with a section and page reference that is added to the reference list |
+| `formulas-pmp.html`, `formulas-capm.html` | Printable formula sheets (white background, colour section headers), linked from the Glossary page |
 
 ## Put it on GitHub Pages
 

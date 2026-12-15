@@ -654,7 +654,7 @@ function vResults(){
 
 /* ----- glossary ----- */
 function vGloss(){
-  return `<h2>Glossary</h2><p class="muted">${TERMS.length} key terms and concepts and ${FORMS.length} formulas for the ${EX.name} exam, in plain words.${EX.id==="pmp"?" The glossary and formulas are shared with the CAPM section and grouped here by PMP topic, with PMP terms added.":""} A tick shows terms you have answered correctly. ${bothTag(1)} marks terms that both the CAPM and the PMP exam use. Pick <b>Formulas only</b> to see every formula with all its forms.</p>
+  return `<h2>Glossary</h2><p class="muted">${TERMS.length} key terms and concepts and ${FORMS.length} formulas for the ${EX.name} exam, in plain words.${EX.id==="pmp"?" The glossary and formulas are shared with the CAPM section and grouped here by PMP topic, with PMP terms added.":""} A tick shows terms you have answered correctly. ${bothTag(1)} marks terms that both the CAPM and the PMP exam use. Pick <b>Formulas only</b> to see every formula with all its forms, or open the <a href="formulas-${EX.id}.html" target="_blank" rel="noopener">printable ${EX.name} formula sheet</a>.</p>
   <div class="row" style="margin-bottom:14px"><input type="search" id="gq" placeholder="Search terms or definitions" value="${esc(ui.gq||"")}" style="flex:1;min-width:200px">
   <select id="gt"><option value="">All topics</option><option value="__f" ${ui.gt==="__f"?"selected":""}>Formulas only</option>${DOMAINS.map(d=>`<optgroup label="${esc(d.name)}">${d.topics.map(c=>`<option value="${c}" ${ui.gt===c?"selected":""}>${esc(TOPIC[c])}</option>`).join("")}</optgroup>`).join("")}</select></div>
   <div id="gquiz"></div><div id="glist"></div>`}
